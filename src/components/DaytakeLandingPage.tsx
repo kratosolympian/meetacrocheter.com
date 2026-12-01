@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Check,
-  Crop, Download, Heart, Image as ImageIcon, MapPin, Maximize,
+  ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck,
+  MapPin, Maximize,
   MessageCircle, Pause, Play, Shapes, Sparkles, Users,
 } from "lucide-react";
 import gsap from "gsap";
@@ -128,7 +128,6 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
   
   type Photo = typeof photos[number];
   const editorial = photos[12];
-  const question = photos[7];
   const galleryRows = [
     [photos[0], photos[2], photos[4], photos[7], photos[9], photos[5]],
     [photos[12], photos[8], photos[6], photos[3], photos[10], photos[11]],
@@ -154,13 +153,11 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
     { layout: "wide", box: "0 0 1120 390", path: "M -20 190 C 60 190 66 134 140 134 S 300 234 420 234 S 582 114 700 114 S 864 214 980 214 S 1080 170 1140 170" },
     { layout: "phone", box: "0 0 400 560", path: "M -16 150 C 35 150 45 110 100 110 S 245 175 300 175 C 425 175 420 390 300 390 S 155 335 100 335 C 10 335 -5 470 50 520" },
   ];
-  const waveform = [5,11,18,9,22,15,8,24,30,16,23,11,20,28,16,9,21,32,19,25,14,7,15,23,12,29,18,8,20,13,6,11];
   const theme = usePreviewTheme("light");
   const [selected, setSelected] = useState< Photo | null>(null);
   const [showFilm, setShowFilm] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [fullFrame, setFullFrame] = useState(false);
+  const [fullFrame] = useState(false);
   const root = useRef< HTMLDivElement>(null);
   const hero = useRef< HTMLElement>(null);
   const gallery = useRef< HTMLDivElement>(null);
@@ -502,27 +499,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
                   aria-label={"Open featured photo " + editorial.title} onClick={() => setSelected(editorial)}>
                   <img src={editorial.src} alt={editorial.description} width={editorial.width} height={editorial.height} loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
                 </button>
-                <button className="daytake-editorial-open" type="button" aria-label="Play community film" onClick={() => setShowFilm(true)}><Play fill="currentColor" aria-hidden="true" /></button>
               </div>
-              <div className="daytake-editorial-toolbar" role="group" aria-label="Featured photo tools">
-                <button aria-label="Open full image" onClick={() => setSelected(editorial)}><ImageIcon aria-hidden="true" /></button>
-                <button aria-label="Show full photo" aria-pressed={fullFrame} onClick={() => setFullFrame(value => !value)}><Crop aria-hidden="true" /></button>
-                <button aria-label={saved ? "Unsave featured photo" : "Save featured photo"} aria-pressed={saved} onClick={() => setSaved(value => !value)}>{saved ? <Check aria-hidden="true" /> : <Heart aria-hidden="true" />}</button>
-                <a href={editorial.src} download="meetacrocheter-featured.webp" aria-label="Download featured photo"><Download aria-hidden="true" /></a>
-              </div>
-              <div className="daytake-audio" aria-label="Community voice note, 1 minute 45 seconds">
-                <div className="daytake-waveform" aria-hidden="true">{waveform.map((height, index) => <i key={index} style={{ height }} />)}</div>
-                <div className="daytake-audio-meta"><span><Play size={10} fill="currentColor" /> Community note</span><span>01:45</span></div>
-                <span className="daytake-audio-progress" aria-hidden="true" />
-              </div>
-              <svg className="daytake-editorial-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path className="daytake-editorial-connector" d="M 86 61 H 94 Q 97 61 97 64 V 85 Q 97 88 94 88 H 79 M 82 86 L 79 88 L 82 90" />
-              </svg>
-              <button className="daytake-editorial-card daytake-editorial-question" type="button"
-                aria-label="Preview World Crochet Map" onClick={() => setSelected(question)}>
-                <span className="daytake-mini-image"><img src={question.src} alt="" width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} /><i><MapPin /></i></span>
-                <strong>World Crochet Map</strong><small>Find makers &amp; yarn shops</small>
-              </button>
               <button className="daytake-editorial-card daytake-editorial-result" type="button"
                 aria-label="Preview Community Milestone" onClick={() => setSelected(photos[4])}>
                 <img src={photos[4].src} alt="" width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
