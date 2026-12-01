@@ -100,19 +100,19 @@ const pageStyles = ":root {\n  font-family: \"Manrope Variable\", system-ui, san
 type Category = "People" | "Objects" | "Places";
 
 const photoNotes: { title: string; category: Category; description: string; size?: [number, number] }[] = [
-  { title: "Lagos stitch-along", category: "People", description: "A Nigerian crocheter sharing her latest wearable project" },
-  { title: "Ergonomic hooks", category: "Objects", description: "Handcrafted crochet hooks and warm cotton yarn" },
-  { title: "Weekend market", category: "People", description: "A young maker displaying handmade crochet bags" },
-  { title: "Terracotta skeins", category: "Objects", description: "Warm earth-toned yarn skeins ready for the hook" },
+  { title: "Community Hangout", category: "People", description: "Crocheters connecting and sharing their handmade pieces at the Meet a Crocheter hangout" },
+  { title: "Hangout Moments", category: "People", description: "Smiles, yarn, and good company with fellow Nigerian crocheters" },
+  { title: "Handmade Showcase", category: "People", description: "Members showing off their original crochet outfits and accessories" },
+  { title: "Stitch & Connect", category: "People", description: "Bringing Africa's crochet community together in person" },
   { title: "Burgundy crochet gown", category: "People", description: "Handmade wine-red crochet dress with sheer ruffled organza sleeves" },
-  { title: "Studio corner", category: "Places", description: "A sunlit workspace filled with yarn baskets" },
-  { title: "Coastal mesh", category: "Objects", description: "Breezy open-stitch crochet top in warm light" },
-  { title: "Bold in crimson", category: "People", description: "A crocheter wearing a statement handmade piece" },
-  { title: "Natural fibers", category: "Objects", description: "Soft cotton and raffia yarns arranged for a pattern" },
-  { title: "Pattern notes", category: "People", description: "A designer sketching a new African-inspired motif" },
-  { title: "Meetup table", category: "Places", description: "A community table set for a weekend crochet circle" },
-  { title: "Chunky textures", category: "Objects", description: "Textured stitches and braided yarn details" },
-  { title: "In the making", category: "People", description: "A crocheter working on a vibrant community piece", size: [800, 1000] },
+  { title: "Crocheters Together", category: "People", description: "A vibrant gathering of makers from the Meet a Crocheter Facebook community" },
+  { title: "Craft & Style", category: "People", description: "Celebrating creativity and handmade fashion at the community hangout" },
+  { title: "Community Spotlight", category: "People", description: "Fellow crocheters posing together in their handmade designs" },
+  { title: "Makers in Motion", category: "People", description: "Sharing techniques, inspiration, and friendship at the meetup" },
+  { title: "Crochet Pride", category: "People", description: "Members modeling their custom crochet looks at the hangout" },
+  { title: "Hangout Vibes", category: "People", description: "Warm moments from the Meet a Crocheter community gathering" },
+  { title: "Stitched with Love", category: "People", description: "Showcasing the talent and passion of 140,000+ crocheters" },
+  { title: "Meet a Crocheter Hangout", category: "People", description: "Our community coming together to celebrate crochet across Nigeria and Africa", size: [800, 1000] },
 ];
 
 /** Full editorial landing page. Supply hosted photographs and a studio film URL. */
