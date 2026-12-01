@@ -140,7 +140,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
   const categoryIcons = { People: Users, Objects: Shapes, Places: MapPin };
   const features = [
     { title: "140,000+ Facebook Community.", description: "Share WIPs, ask pattern questions, and celebrate finished pieces with crocheters across Nigeria and Africa.", icon: Users },
-    { title: "World Crochet Map Partner.", description: "Discover local yarn shops, crochet meetups, and fellow makers near you on the global crochet map.", icon: MapPin },
+    { title: "Local Hangouts & Meetups.", description: "Connect in person at community hangouts, stitch-alongs, and creative gatherings across Nigeria and Africa.", icon: MapPin },
     { title: "Meet a Crocheter Limited.", description: "Curated local hooks, yarns, and craft tools sourced for African makers—built to support your craft.", icon: Sparkles },
   ];
   const creators = [
@@ -453,7 +453,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
           </div>
           <div className="daytake-wrap daytake-hero-content">
             <h1 id="daytake-title">140,000+ hands.<br /><span>One crochet home.</span></h1>
-            <p>Africa's thriving Facebook crochet community—connecting makers<br className="daytake-wide-break" /> across Nigeria and the continent with supplies &amp; the World Crochet Map.</p>
+            <p>Africa's thriving Facebook crochet community—connecting makers<br className="daytake-wide-break" /> across Nigeria and the continent with supplies &amp; community hangouts.</p>
             <a href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer" className="daytake-primary daytake-hero-cta">Join Facebook Community <ArrowRight aria-hidden="true" /></a>
             <div className="daytake-counter">
               <span className="daytake-counter-icon"><Users aria-hidden="true" /></span>
@@ -509,15 +509,14 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
             <figcaption>Meet a Crocheter Limited. Tools, yarn, and community.</figcaption>
           </figure>
           <div className="daytake-editorial-content">
-            <h2 id="daytake-editorial-title">Local tools.<br />Global <span>crochet map.</span></h2>
-            <p>From ergonomic hooks and locally sourced yarns under Meet a Crocheter Limited to our partnership with the World Crochet Map, everything you need to grow your craft is right here.</p>
+            <h2 id="daytake-editorial-title">Local tools.<br />Vibrant <span>community.</span></h2>
+            <p>From ergonomic hooks and locally sourced yarns under Meet a Crocheter Limited to our vibrant community hangouts, everything you need to grow your craft is right here.</p>
             <div className="daytake-editorial-actions">
-              <a className="daytake-primary" href="#portraits">Explore Supplies <ArrowRight aria-hidden="true" /></a>
-              <a className="daytake-watch" href="https://worldcrochetmap.com" target="_blank" rel="noopener noreferrer"><span><MapPin aria-hidden="true" /></span>World Crochet Map</a>
+              <a className="daytake-primary" href="#portraits">Explore Makers <ArrowRight aria-hidden="true" /></a>
             </div>
             <div className="daytake-trust">
               <div className="daytake-trust-item"><Users aria-hidden="true" /><span>140,000+<br />Facebook members</span></div>
-              <div className="daytake-trust-item"><BadgeCheck aria-hidden="true" /><span>World Crochet Map<br />official partner</span></div>
+              <div className="daytake-trust-item"><BadgeCheck aria-hidden="true" /><span>Active across<br />Nigeria &amp; Africa</span></div>
               <div className="daytake-trust-item"><MessageCircle aria-hidden="true" /><span>Meet a Crocheter<br />Limited supplies</span></div>
             </div>
           </div>
@@ -551,9 +550,9 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
         </section>
       </main>
       <footer className="daytake-footer daytake-wrap">
-        <div><a className="daytake-logo" href="#top"><Sparkles aria-hidden="true" />Meet a Crocheter</a><p>Africa's 140,000+ member crochet community &amp; supplies.</p></div>
+        <div><a className="daytake-logo" href="#top" aria-label="Meet a Crocheter home"><img src={logo} alt="Meet a Crocheter" /></a><p>Africa's 140,000+ member crochet community &amp; supplies.</p></div>
         <nav aria-label="Footer navigation"><a href="#about">Community</a><a href="#library">Showcase</a><a href="#portraits">Crocheters</a></nav>
-        <small className="daytake-demo-note">Meet a Crocheter Limited • Partnered with the World Crochet Map • Active across Nigeria &amp; Africa.</small>
+        <small className="daytake-demo-note">Meet a Crocheter Limited • Active across Nigeria &amp; Africa.</small>
       </footer>
       {selected && <PreviewDialog label={selected.title} onClose={() => setSelected(null)}>
         <img className="daytake-dialog-photo" src={selected.src} alt={selected.description} width={selected.width} height={selected.height} draggable={false} onContextMenu={(e) => e.preventDefault()} />

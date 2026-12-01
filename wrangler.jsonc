@@ -7,5 +7,15 @@
   },
   "assets": {
     "directory": "dist"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "meetacrocheter.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.meetacrocheter.com",
+      "custom_domain": true
+    }
+  ]
 }
