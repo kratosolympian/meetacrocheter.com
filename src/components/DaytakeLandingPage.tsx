@@ -535,14 +535,14 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
               <path className="daytake-portrait-trace" d={path} />
             </svg>)}
             {[0,1,2,3].map(index => <span className={"daytake-particle-arrival particle-" + index} key={index} aria-hidden="true"><i className="daytake-particle" /></span>)}
-            <ul className="daytake-creators">{creators.map(({ photo, name, specialty, color, tilt }) =>
-              <li className="daytake-creator-arrival" key={name}>
-                <button className="daytake-creator" type="button" onClick={() => setSelected({ ...photo, title: name, description: specialty })} aria-label={"View " + name + "'s portrait"}>
+            <ul className="daytake-creators">{creators.map(({ photo, specialty, color, tilt }, index) =>
+              <li className="daytake-creator-arrival" key={index}>
+                <button className="daytake-creator" type="button" onClick={() => setSelected({ ...photo, title: "Meet a Crocheter", description: specialty })} aria-label={"View community crocheter: " + specialty}>
                   <span className={"daytake-creator-plate " + color} style={{ "--tilt": tilt + "deg" } as CSSProperties}>
                     <span className={"daytake-creator-backplate " + color} aria-hidden="true" />
                     <span className="daytake-creator-body" aria-hidden="true" />
                     <span className="daytake-creator-avatar"><img src={photo.src} alt={photo.description} width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} /></span>
-                    <span className="daytake-creator-caption"><strong>{name}</strong><span className="daytake-creator-badge">Crocheter <ArrowUpRight aria-hidden="true" /></span></span>
+                    <span className="daytake-creator-caption"><span className="daytake-creator-badge">Crocheter <ArrowUpRight aria-hidden="true" /></span></span>
                   </span>
                   <small className="daytake-creator-specialty">{specialty}</small>
                 </button>
