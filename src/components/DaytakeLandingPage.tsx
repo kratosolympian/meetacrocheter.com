@@ -104,7 +104,7 @@ const photoNotes: { title: string; category: Category; description: string; size
   { title: "Ergonomic hooks", category: "Objects", description: "Handcrafted crochet hooks and warm cotton yarn" },
   { title: "Weekend market", category: "People", description: "A young maker displaying handmade crochet bags" },
   { title: "Terracotta skeins", category: "Objects", description: "Warm earth-toned yarn skeins ready for the hook" },
-  { title: "Granny square flow", category: "People", description: "A maker styling a colorful crochet cardigan" },
+  { title: "Burgundy crochet gown", category: "People", description: "Handmade wine-red crochet dress with sheer ruffled organza sleeves" },
   { title: "Studio corner", category: "Places", description: "A sunlit workspace filled with yarn baskets" },
   { title: "Coastal mesh", category: "Objects", description: "Breezy open-stitch crochet top in warm light" },
   { title: "Bold in crimson", category: "People", description: "A crocheter wearing a statement handmade piece" },
