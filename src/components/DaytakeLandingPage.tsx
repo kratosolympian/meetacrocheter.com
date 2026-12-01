@@ -550,7 +550,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
         </section>
       </main>
       <footer className="daytake-footer daytake-wrap">
-        <div><a className="daytake-logo" href="#top" aria-label="Meet a Crocheter home"><img src={logo} alt="Meet a Crocheter" /></a><p>Africa's 140,000+ member crochet community &amp; supplies.</p></div>
+        <div><a className="daytake-logo" href="#top" aria-label="Meet a Crocheter home"><img src={logoUrl} alt="Meet a Crocheter" /></a><p>Africa's 140,000+ member crochet community &amp; supplies.</p></div>
         <nav aria-label="Footer navigation"><a href="#about">Community</a><a href="#library">Showcase</a><a href="#portraits">Crocheters</a></nav>
         <small className="daytake-demo-note">Meet a Crocheter Limited • Active across Nigeria &amp; Africa.</small>
       </footer>
