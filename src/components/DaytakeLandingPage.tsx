@@ -174,7 +174,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
       summary: "A programme that brings people together to help introduce, build and grow Meet a Crocheter communities in their own countries.",
       about: "The Country Pioneer Programme empowers dedicated crocheters and community builders to nurture local Meet a Crocheter chapters in their own countries.",
       doing: "Pioneers help welcome new members, organize regional hangouts, spotlight local talent, and bridge local crochet culture with our global community.",
-      participate: "Reach out to us at meetacrocheter@gmail.com or connect inside the community if you are passionate about growing crochet connections in your country.",
+      participate: "Reach out to us at hello@meetacrocheter.com or connect inside the community if you are passionate about growing crochet connections in your country.",
       photo: photos[4],
       isMap: false,
     },
@@ -659,10 +659,10 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
           <a href="#library">Showcase</a>
           <a href="#initiatives">Initiatives</a>
           <a href="#about-mac">About Us</a>
-          <a href="mailto:meetacrocheter@gmail.com?subject=Meet%20a%20Crocheter%20Partnership">Partnerships</a>
-          <a href="mailto:meetacrocheter@gmail.com">Contact</a>
+          <a href="mailto:hello@meetacrocheter.com?subject=Meet%20a%20Crocheter%20Partnership">Partnerships</a>
+          <a href="mailto:hello@meetacrocheter.com">Contact</a>
         </nav>
-        <small className="daytake-demo-note">meetacrocheter.com • meetacrocheter@gmail.com • Built by <a href="https://kratos.ng" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>KratosNG</a></small>
+        <small className="daytake-demo-note">meetacrocheter.com • hello@meetacrocheter.com • Built by <a href="https://kratos.ng" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>KratosNG</a></small>
       </footer>
       {selected && <PreviewDialog label={selected.title} onClose={() => setSelected(null)}>
         <img className="daytake-dialog-photo" src={selected.src} alt={selected.description} width={selected.width} height={selected.height} draggable={false} onContextMenu={(e) => e.preventDefault()} />
