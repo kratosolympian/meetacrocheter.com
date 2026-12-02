@@ -662,7 +662,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
           <a href="mailto:meetacrocheter@gmail.com?subject=Meet%20a%20Crocheter%20Partnership">Partnerships</a>
           <a href="mailto:meetacrocheter@gmail.com">Contact</a>
         </nav>
-        <small className="daytake-demo-note">meetacrocheter.com • meetacrocheter@gmail.com</small>
+        <small className="daytake-demo-note">meetacrocheter.com • meetacrocheter@gmail.com • Built by <a href="https://kratos.ng" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>KratosNG</a></small>
       </footer>
       {selected && <PreviewDialog label={selected.title} onClose={() => setSelected(null)}>
         <img className="daytake-dialog-photo" src={selected.src} alt={selected.description} width={selected.width} height={selected.height} draggable={false} onContextMenu={(e) => e.preventDefault()} />
