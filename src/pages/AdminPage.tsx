@@ -464,9 +464,15 @@ export function AdminPage() {
                 {content.initiatives.items.map((item, idx) => (
                   <section className="mac-card" key={item.id}>
                     <h2>{item.title}</h2>
-                    {!item.isMap && (
-                      <div className="mac-photo-row">
+                    <div className="mac-photo-row">
+                      {item.isMap ? (
+                        <div className="mac-thumb" style={{ display: "grid", placeItems: "center", fontSize: "0.7rem", fontWeight: 700, color: "#432464", textAlign: "center", padding: 4 }}>
+                          Map Graphic
+                        </div>
+                      ) : (
                         <img src={item.imageUrl} alt={item.title} className="mac-thumb" />
+                      )}
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                         <label className="mac-upload-btn">
                           <Upload size={16} />
                           {uploadingKey === `init-${item.id}` ? "Uploading…" : "Change Photo"}
@@ -478,14 +484,27 @@ export function AdminPage() {
                             onChange={(e) =>
                               uploadImage(`init-${item.id}`, e, (url) => {
                                 const next = [...content.initiatives.items];
-                                next[idx] = { ...item, imageUrl: url };
+                                next[idx] = { ...item, imageUrl: url, isMap: false };
                                 setContent({ ...content, initiatives: { ...content.initiatives, items: next } });
                               })
                             }
                           />
                         </label>
+                        {item.id === "crochet-map" && !item.isMap && (
+                          <button
+                            type="button"
+                            className="mac-btn-ghost"
+                            onClick={() => {
+                              const next = [...content.initiatives.items];
+                              next[idx] = { ...item, isMap: true };
+                              setContent({ ...content, initiatives: { ...content.initiatives, items: next } });
+                            }}
+                          >
+                            Use Map Graphic
+                          </button>
+                        )}
                       </div>
-                    )}
+                    </div>
                     <Field label="Title">
                       <input
                         type="text"
@@ -759,7 +778,7 @@ export function AdminPage() {
                     <div className="mac-photo-row">
                       <img src={content.featuredPhoto.src} alt={content.featuredPhoto.title} className="mac-thumb" />
                       <div style={{ flex: 1 }}>
-                        <strong>Main Featured Photo</strong>
+                        <strong>Main Featured Photo (&ldquo;Creating more opportunities around crochet&rdquo;)</strong>
                         <label className="mac-upload-btn" style={{ marginTop: 8 }}>
                           <ImagePlus size={16} />
                           {uploadingKey === "featured-main" ? "Uploading…" : "Replace"}
