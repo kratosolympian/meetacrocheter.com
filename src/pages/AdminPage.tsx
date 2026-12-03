@@ -16,7 +16,31 @@ const tabs: { id: SectionTab; label: string }[] = [
 ];
 
 async function compressImage(file: File): Promise<Blob> {
-  if (file.size <= 350 * 1024 && file.type.startsWith("image/")) return file;
+  if (file.size <= 300 * 1024 && (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/webp")) {
+    return file;
+  }
+  const maxDim = 1200;
+  try {
+    if ("createImageBitmap" in window) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/jpeg", 0.78));
+        if (blob) return blob;
+      } else {
+        bitmap.close();
+      }
+    }
+  } catch {
+    // Fall back to HTMLImageElement below
+  }
+
   return new Promise((resolve) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
@@ -27,7 +51,6 @@ async function compressImage(file: File): Promise<Blob> {
     img.onload = () => {
       window.clearTimeout(timer);
       URL.revokeObjectURL(url);
-      const maxDim = 1400;
       const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
@@ -38,11 +61,7 @@ async function compressImage(file: File): Promise<Blob> {
         return;
       }
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob(
-        (blob) => resolve(blob || file),
-        "image/jpeg",
-        0.82
-      );
+      canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.78);
     };
     img.onerror = () => {
       window.clearTimeout(timer);
@@ -157,13 +176,24 @@ export function AdminPage() {
     setUploadingKey(key);
     try {
       const compressed = await compressImage(file);
+      if (compressed.size > 4.5 * 1024 * 1024) {
+        const mb = (compressed.size / (1024 * 1024)).toFixed(1);
+        throw new Error(`Photo is ${mb} MB (${file.type || "unknown"}). Please use a smaller JPG/PNG.`);
+      }
       const contentType = compressed.type && compressed.type.startsWith("image/") ? compressed.type : "image/jpeg";
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": contentType },
-        body: compressed,
-      });
+      const doUpload = () =>
+        fetch("/api/upload", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": contentType },
+          body: compressed,
+        });
+      let res: Response;
+      try {
+        res = await doUpload();
+      } catch {
+        res = await doUpload();
+      }
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
         throw new Error(data.error || `Upload failed (${res.status})`);
@@ -171,7 +201,9 @@ export function AdminPage() {
       onUrl(data.url);
       showToast("ok", "Photo uploaded! Tap Save & Publish to make it live.");
     } catch (err) {
-      showToast("err", err instanceof Error ? err.message : "Upload failed");
+      const msg = err instanceof Error ? err.message : "Upload failed";
+      const kb = Math.round(file.size / 1024);
+      showToast("err", `${msg} (${kb} KB)`);
     } finally {
       setUploadingKey(null);
     }
