@@ -170,12 +170,15 @@ export function AdminPage() {
   }
 
   async function uploadImage(key: string, e: ChangeEvent<HTMLInputElement>, onUrl: (url: string) => void) {
-    const file = e.target.files?.[0];
-    e.target.value = "";
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
     setUploadingKey(key);
     try {
-      const compressed = await compressImage(file);
+      // Snapshot file bytes immediately before clearing input.value (clearing early revokes mobile content:// handles).
+      const rawBuffer = await file.arrayBuffer();
+      const stableFile = new File([rawBuffer], file.name, { type: file.type || "image/jpeg" });
+      const compressed = await compressImage(stableFile);
       if (compressed.size > 4.5 * 1024 * 1024) {
         const mb = (compressed.size / (1024 * 1024)).toFixed(1);
         throw new Error(`Photo is ${mb} MB (${file.type || "unknown"}). Please use a smaller JPG/PNG.`);
@@ -206,6 +209,7 @@ export function AdminPage() {
       const kb = Math.round(file.size / 1024);
       showToast("err", `${msg} (${kb} KB)`);
     } finally {
+      input.value = "";
       setUploadingKey(null);
     }
   }
