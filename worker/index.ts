@@ -21,7 +21,7 @@ interface Env {
 const CONTENT_KEY = "content:v1";
 const COOKIE_NAME = "mac_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
-const MAX_LOGIN_ATTEMPTS = 5;
+const MAX_LOGIN_ATTEMPTS = 3;
 const LOCKOUT_TTL_SECONDS = 60 * 15; // 15 minutes
 
 function json(data: unknown, status = 200, headers: Record<string, string> = {}) {
