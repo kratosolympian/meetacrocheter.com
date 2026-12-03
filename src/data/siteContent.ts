@@ -1,4 +1,10 @@
-import { communityMedia } from "./communityMedia";
+import {
+  communityMedia,
+  featuredImages,
+  heroImages,
+  makerImages,
+  showcaseImages,
+} from "./communityMedia";
 
 export type PhotoCategory = "People" | "Objects" | "Places";
 
@@ -93,6 +99,11 @@ export interface SiteContent {
     creditName: string;
     creditUrl: string;
   };
+  heroPhotos: string[];
+  showcasePhotos: SitePhoto[];
+  featuredPhoto: SitePhoto;
+  milestonePhoto: SitePhoto;
+  makerPhotos: string[];
   photos: SitePhoto[];
 }
 
@@ -254,6 +265,29 @@ export const defaultSiteContent: SiteContent = {
     creditName: "KratosNG",
     creditUrl: "https://kratos.ng",
   },
+  heroPhotos: heroImages.length > 0 ? heroImages : defaultPhotoNotes.slice(0, 7).map((_, i) => communityMedia["./assets/daytake-" + String(i + 1).padStart(2, "0") + ".webp"]),
+  showcasePhotos: (showcaseImages.length > 0 ? showcaseImages : defaultPhotoNotes.slice(0, 9).map((_, i) => communityMedia["./assets/daytake-" + String(i + 1).padStart(2, "0") + ".webp"])).map((src, i) => ({
+    ...(defaultPhotoNotes[i % defaultPhotoNotes.length]),
+    id: i + 1,
+    src,
+  })),
+  featuredPhoto: {
+    title: "Meet a Crocheter Hangout",
+    category: "People",
+    description: "Our community coming together to celebrate crochet around the world",
+    id: 100,
+    src: featuredImages[0] ?? communityMedia["./assets/daytake-13.webp"],
+  },
+  milestonePhoto: {
+    title: "150,000+ Makers Strong",
+    category: "People",
+    description: "A growing global community connected through crochet",
+    id: 101,
+    src: featuredImages[1] ?? communityMedia["./assets/daytake-05.webp"],
+  },
+  makerPhotos: (makerImages.length >= 4
+    ? makerImages.slice(0, 4)
+    : [0, 1, 2, 3].map((i) => makerImages[i % Math.max(1, makerImages.length)] ?? communityMedia["./assets/daytake-" + String(i + 1).padStart(2, "0") + ".webp"])),
   photos: defaultPhotoNotes.map((note, index) => ({
     ...note,
     id: index + 1,
@@ -288,6 +322,20 @@ export function mergeSiteContent(remote: Partial<SiteContent> | null | undefined
     people: { ...defaultSiteContent.people, ...remote.people },
     finalCta: { ...defaultSiteContent.finalCta, ...remote.finalCta },
     footer: { ...defaultSiteContent.footer, ...remote.footer },
+    heroPhotos:
+      Array.isArray(remote.heroPhotos) && remote.heroPhotos.length > 0
+        ? remote.heroPhotos
+        : defaultSiteContent.heroPhotos,
+    showcasePhotos:
+      Array.isArray(remote.showcasePhotos) && remote.showcasePhotos.length > 0
+        ? remote.showcasePhotos
+        : defaultSiteContent.showcasePhotos,
+    featuredPhoto: remote.featuredPhoto?.src ? { ...defaultSiteContent.featuredPhoto, ...remote.featuredPhoto } : defaultSiteContent.featuredPhoto,
+    milestonePhoto: remote.milestonePhoto?.src ? { ...defaultSiteContent.milestonePhoto, ...remote.milestonePhoto } : defaultSiteContent.milestonePhoto,
+    makerPhotos:
+      Array.isArray(remote.makerPhotos) && remote.makerPhotos.length >= 4
+        ? remote.makerPhotos
+        : defaultSiteContent.makerPhotos,
     photos:
       Array.isArray(remote.photos) && remote.photos.length === defaultSiteContent.photos.length
         ? remote.photos

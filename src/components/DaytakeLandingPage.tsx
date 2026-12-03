@@ -100,23 +100,31 @@ const pageStyles = ":root {\n  font-family: \"Manrope Variable\", system-ui, san
 
 /** Full editorial landing page. Supply live SiteContent and a studio film URL. */
 export function DaytakeLandingPage({ content = defaultSiteContent, film }: { content?: SiteContent; film: string }) {
-  const photos = content.photos.map((photo, index) => ({
+  const showcaseList = content.showcasePhotos.map((photo) => ({
     ...photo,
-    width: index === 12 ? 800 : 358,
-    height: index === 12 ? 1000 : 358,
+    width: 358,
+    height: 358,
   }));
-
-  type Photo = typeof photos[number];
-  const editorial = photos[12];
-  const galleryRows = [
-    [photos[0], photos[2], photos[4], photos[7], photos[9], photos[5]],
-    [photos[12], photos[8], photos[6], photos[3], photos[10], photos[11]],
-  ];
-  const mosaic = [
-    [photos[5], photos[7], photos[3], photos[1]],
-    [photos[8], photos[0], photos[10], photos[4]],
-    [photos[2], photos[6], photos[9], photos[11]],
-  ];
+  type Photo = typeof showcaseList[number];
+  const editorial: Photo = { ...content.featuredPhoto, width: 800, height: 1000 };
+  const milestone: Photo = { ...content.milestonePhoto, width: 358, height: 358 };
+  const rowA = showcaseList.filter((_, i) => i % 2 === 0);
+  const rowB = showcaseList.filter((_, i) => i % 2 === 1);
+  const padRow = (items: Photo[]) => {
+    const source = items.length > 0 ? items : showcaseList;
+    return Array.from({ length: Math.max(6, source.length) }, (_, i) => ({
+      ...source[i % source.length],
+      id: source[i % source.length].id * 100 + i,
+    }));
+  };
+  const galleryRows = [padRow(rowA), padRow(rowB)];
+  const heroPool = content.heroPhotos.length > 0 ? content.heroPhotos : showcaseList.map((p) => p.src);
+  const mosaic = [0, 1, 2].map((col) =>
+    [0, 1, 2, 3].map((row) => ({
+      id: col * 4 + row + 1,
+      src: heroPool[(col * 4 + row) % heroPool.length],
+    }))
+  );
   const categoryIcons = { People: Users, Objects: Shapes, Places: MapPin };
   const activityIcons = [Users, MapPin, Briefcase, BookOpen];
   const features = content.community.activities.map((activity, idx) => ({
@@ -125,12 +133,25 @@ export function DaytakeLandingPage({ content = defaultSiteContent, film }: { con
   }));
   const initiatives = content.initiatives.items;
   type Initiative = SiteInitiative;
-  const creators = [
-    { photo: photos[0], color: "lavender", tilt: -8 },
-    { photo: photos[4], color: "pink", tilt: 6 },
-    { photo: photos[7], color: "cream", tilt: -5 },
-    { photo: photos[9], color: "yellow", tilt: 8 },
+  const makerPool = content.makerPhotos.length > 0 ? content.makerPhotos : showcaseList.map((p) => p.src);
+  const makerStyles = [
+    { color: "lavender", tilt: -8 },
+    { color: "pink", tilt: 6 },
+    { color: "cream", tilt: -5 },
+    { color: "yellow", tilt: 8 },
   ];
+  const creators = makerStyles.map((style, idx) => ({
+    ...style,
+    photo: {
+      id: 200 + idx,
+      title: "Meet a Crocheter",
+      category: "People" as const,
+      description: "Community member sharing their work and story",
+      width: 358,
+      height: 358,
+      src: makerPool[idx % makerPool.length],
+    },
+  }));
   const waves = [
     { layout: "wide", box: "0 0 1120 390", path: "M -20 190 C 60 190 66 134 140 134 S 300 234 420 234 S 582 114 700 114 S 864 214 980 214 S 1080 170 1140 170" },
     { layout: "phone", box: "0 0 400 560", path: "M -16 150 C 35 150 45 110 100 110 S 245 175 300 175 C 425 175 420 390 300 390 S 155 335 100 335 C 10 335 -5 470 50 520" },
@@ -544,8 +565,8 @@ export function DaytakeLandingPage({ content = defaultSiteContent, film }: { con
                 </button>
               </div>
               <button className="daytake-editorial-card daytake-editorial-result" type="button"
-                aria-label="Preview Community Milestone" onClick={() => setSelected(photos[4])}>
-                <img src={photos[4].src} alt="" width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
+                aria-label="Preview Community Milestone" onClick={() => setSelected(milestone)}>
+                <img src={milestone.src} alt="" width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
                 <strong>{content.about.milestoneLabel}</strong>
               </button>
             </div>

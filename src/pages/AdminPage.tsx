@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
-  Check, ExternalLink, Eye, EyeOff, ImagePlus, LogOut, RotateCcw, Save, Upload,
+  Check, ExternalLink, Eye, EyeOff, ImagePlus, LogOut, Plus, RotateCcw, Save, Trash2, Upload,
 } from "lucide-react";
 import logoUrl from "../assets/meetacrocheter.svg";
 import { defaultSiteContent, mergeSiteContent, type SiteContent } from "../data/siteContent";
@@ -538,33 +538,146 @@ export function AdminPage() {
                 </section>
 
                 <section className="mac-card">
-                  <h2>Community Photos ({content.photos.length})</h2>
-                  <p className="mac-muted" style={{ marginBottom: 14 }}>
-                    Tap <strong>Replace Photo</strong> to upload directly from your phone camera roll, then tap <strong>Save &amp; Publish</strong>.
+                  <div className="mac-row-between">
+                    <h2>Hero 3D Collage ({content.heroPhotos.length})</h2>
+                    <label className="mac-upload-btn">
+                      <Plus size={16} />
+                      {uploadingKey === "hero-add" ? "Uploading…" : "Add Photo"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        disabled={!!uploadingKey}
+                        onChange={(e) =>
+                          uploadImage("hero-add", e, (url) => {
+                            setContent({ ...content, heroPhotos: [...content.heroPhotos, url] });
+                          })
+                        }
+                      />
+                    </label>
+                  </div>
+                  <p className="mac-muted" style={{ marginBottom: 12 }}>
+                    These photos appear in the tilted 3D collage at the top of the page.
                   </p>
-                  {content.photos.map((photo, idx) => (
+                  <div className="mac-grid-thumbs">
+                    {content.heroPhotos.map((src, idx) => (
+                      <div className="mac-subcard" key={idx} style={{ marginBottom: 0 }}>
+                        <div className="mac-photo-row" style={{ marginBottom: 0 }}>
+                          <img src={src} alt={`Hero ${idx + 1}`} className="mac-thumb" />
+                          <div style={{ flex: 1, display: "grid", gap: 8 }}>
+                            <strong>Hero #{idx + 1}</strong>
+                            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                              <label className="mac-upload-btn">
+                                <ImagePlus size={15} />
+                                {uploadingKey === `hero-${idx}` ? "Uploading…" : "Replace"}
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  hidden
+                                  disabled={!!uploadingKey}
+                                  onChange={(e) =>
+                                    uploadImage(`hero-${idx}`, e, (url) => {
+                                      const next = [...content.heroPhotos];
+                                      next[idx] = url;
+                                      setContent({ ...content, heroPhotos: next });
+                                    })
+                                  }
+                                />
+                              </label>
+                              {content.heroPhotos.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="mac-btn-ghost"
+                                  onClick={() => {
+                                    const next = content.heroPhotos.filter((_, i) => i !== idx);
+                                    setContent({ ...content, heroPhotos: next });
+                                  }}
+                                  aria-label={`Remove Hero photo ${idx + 1}`}
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="mac-card">
+                  <div className="mac-row-between">
+                    <h2>Showcase Gallery ({content.showcasePhotos.length})</h2>
+                    <label className="mac-upload-btn">
+                      <Plus size={16} />
+                      {uploadingKey === "showcase-add" ? "Uploading…" : "Add Photo"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        disabled={!!uploadingKey}
+                        onChange={(e) =>
+                          uploadImage("showcase-add", e, (url) => {
+                            const nextId = Math.max(0, ...content.showcasePhotos.map((p) => p.id)) + 1;
+                            setContent({
+                              ...content,
+                              showcasePhotos: [
+                                ...content.showcasePhotos,
+                                {
+                                  id: nextId,
+                                  title: "Community Hangout",
+                                  category: "People",
+                                  description: "Meet a Crocheter community moment",
+                                  src: url,
+                                },
+                              ],
+                            });
+                          })
+                        }
+                      />
+                    </label>
+                  </div>
+                  <p className="mac-muted" style={{ marginBottom: 14 }}>
+                    These appear in the two scrolling Showcase rows. Tap <strong>Replace</strong> or <strong>Add Photo</strong>, then <strong>Save &amp; Publish</strong>.
+                  </p>
+                  {content.showcasePhotos.map((photo, idx) => (
                     <div className="mac-subcard" key={photo.id}>
                       <div className="mac-photo-row">
                         <img src={photo.src} alt={photo.title} className="mac-thumb" />
                         <div style={{ flex: 1 }}>
-                          <strong>Photo #{photo.id}{idx === 12 ? " (Featured)" : ""}</strong>
-                          <label className="mac-upload-btn" style={{ marginTop: 8 }}>
-                            <ImagePlus size={16} />
-                            {uploadingKey === `photo-${photo.id}` ? "Uploading…" : "Replace Photo"}
-                            <input
-                              type="file"
-                              accept="image/*"
-                              hidden
-                              disabled={!!uploadingKey}
-                              onChange={(e) =>
-                                uploadImage(`photo-${photo.id}`, e, (url) => {
-                                  const next = [...content.photos];
-                                  next[idx] = { ...photo, src: url };
-                                  setContent({ ...content, photos: next });
-                                })
-                              }
-                            />
-                          </label>
+                          <strong>Showcase #{idx + 1}</strong>
+                          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+                            <label className="mac-upload-btn">
+                              <ImagePlus size={16} />
+                              {uploadingKey === `showcase-${photo.id}` ? "Uploading…" : "Replace"}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                hidden
+                                disabled={!!uploadingKey}
+                                onChange={(e) =>
+                                  uploadImage(`showcase-${photo.id}`, e, (url) => {
+                                    const next = [...content.showcasePhotos];
+                                    next[idx] = { ...photo, src: url };
+                                    setContent({ ...content, showcasePhotos: next });
+                                  })
+                                }
+                              />
+                            </label>
+                            {content.showcasePhotos.length > 1 && (
+                              <button
+                                type="button"
+                                className="mac-btn-ghost"
+                                onClick={() => {
+                                  const next = content.showcasePhotos.filter((_, i) => i !== idx);
+                                  setContent({ ...content, showcasePhotos: next });
+                                }}
+                                aria-label={`Remove Showcase photo ${idx + 1}`}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                       <Field label="Title">
@@ -572,9 +685,9 @@ export function AdminPage() {
                           type="text"
                           value={photo.title}
                           onChange={(e) => {
-                            const next = [...content.photos];
+                            const next = [...content.showcasePhotos];
                             next[idx] = { ...photo, title: e.target.value };
-                            setContent({ ...content, photos: next });
+                            setContent({ ...content, showcasePhotos: next });
                           }}
                         />
                       </Field>
@@ -583,14 +696,126 @@ export function AdminPage() {
                           rows={2}
                           value={photo.description}
                           onChange={(e) => {
-                            const next = [...content.photos];
+                            const next = [...content.showcasePhotos];
                             next[idx] = { ...photo, description: e.target.value };
-                            setContent({ ...content, photos: next });
+                            setContent({ ...content, showcasePhotos: next });
                           }}
                         />
                       </Field>
                     </div>
                   ))}
+                </section>
+
+                <section className="mac-card">
+                  <h2>Featured &amp; Milestone Photos</h2>
+                  <div className="mac-subcard">
+                    <div className="mac-photo-row">
+                      <img src={content.featuredPhoto.src} alt={content.featuredPhoto.title} className="mac-thumb" />
+                      <div style={{ flex: 1 }}>
+                        <strong>Main Featured Photo</strong>
+                        <label className="mac-upload-btn" style={{ marginTop: 8 }}>
+                          <ImagePlus size={16} />
+                          {uploadingKey === "featured-main" ? "Uploading…" : "Replace"}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            disabled={!!uploadingKey}
+                            onChange={(e) =>
+                              uploadImage("featured-main", e, (url) => {
+                                setContent({ ...content, featuredPhoto: { ...content.featuredPhoto, src: url } });
+                              })
+                            }
+                          />
+                        </label>
+                      </div>
+                    </div>
+                    <Field label="Title">
+                      <input
+                        type="text"
+                        value={content.featuredPhoto.title}
+                        onChange={(e) => setContent({ ...content, featuredPhoto: { ...content.featuredPhoto, title: e.target.value } })}
+                      />
+                    </Field>
+                    <Field label="Description">
+                      <textarea
+                        rows={2}
+                        value={content.featuredPhoto.description}
+                        onChange={(e) => setContent({ ...content, featuredPhoto: { ...content.featuredPhoto, description: e.target.value } })}
+                      />
+                    </Field>
+                  </div>
+
+                  <div className="mac-subcard">
+                    <div className="mac-photo-row">
+                      <img src={content.milestonePhoto.src} alt={content.milestonePhoto.title} className="mac-thumb" />
+                      <div style={{ flex: 1 }}>
+                        <strong>Milestone Card Photo (&ldquo;{content.about.milestoneLabel}&rdquo;)</strong>
+                        <label className="mac-upload-btn" style={{ marginTop: 8 }}>
+                          <ImagePlus size={16} />
+                          {uploadingKey === "featured-milestone" ? "Uploading…" : "Replace"}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            disabled={!!uploadingKey}
+                            onChange={(e) =>
+                              uploadImage("featured-milestone", e, (url) => {
+                                setContent({ ...content, milestonePhoto: { ...content.milestonePhoto, src: url } });
+                              })
+                            }
+                          />
+                        </label>
+                      </div>
+                    </div>
+                    <Field label="Title">
+                      <input
+                        type="text"
+                        value={content.milestonePhoto.title}
+                        onChange={(e) => setContent({ ...content, milestonePhoto: { ...content.milestonePhoto, title: e.target.value } })}
+                      />
+                    </Field>
+                    <Field label="Description">
+                      <textarea
+                        rows={2}
+                        value={content.milestonePhoto.description}
+                        onChange={(e) => setContent({ ...content, milestonePhoto: { ...content.milestonePhoto, description: e.target.value } })}
+                      />
+                    </Field>
+                  </div>
+                </section>
+
+                <section className="mac-card">
+                  <h2>People Behind the Community (4 Portraits)</h2>
+                  <div className="mac-grid-thumbs">
+                    {content.makerPhotos.map((src, idx) => (
+                      <div className="mac-subcard" key={idx} style={{ marginBottom: 0 }}>
+                        <div className="mac-photo-row" style={{ marginBottom: 0 }}>
+                          <img src={src} alt={`Maker portrait ${idx + 1}`} className="mac-thumb" />
+                          <div style={{ flex: 1 }}>
+                            <strong>Portrait #{idx + 1}</strong>
+                            <label className="mac-upload-btn" style={{ marginTop: 8 }}>
+                              <ImagePlus size={15} />
+                              {uploadingKey === `maker-${idx}` ? "Uploading…" : "Replace"}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                hidden
+                                disabled={!!uploadingKey}
+                                onChange={(e) =>
+                                  uploadImage(`maker-${idx}`, e, (url) => {
+                                    const next = [...content.makerPhotos];
+                                    next[idx] = url;
+                                    setContent({ ...content, makerPhotos: next });
+                                  })
+                                }
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </section>
               </div>
             )}
@@ -910,6 +1135,18 @@ const adminStyles = `
 .mac-field input:focus, .mac-field textarea:focus {
   outline: 2px solid #554986;
   outline-offset: 1px;
+}
+.mac-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mac-row-between h2 { margin-bottom: 0; }
+.mac-grid-thumbs {
+  display: grid;
+  gap: 10px;
 }
 .mac-photo-row {
   display: flex;

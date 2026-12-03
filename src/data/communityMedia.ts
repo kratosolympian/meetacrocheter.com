@@ -35,10 +35,10 @@ function sortedUrls(globResult: Record<string, string>): string[] {
     .map((key) => globResult[key]);
 }
 
-const heroImages = sortedUrls(heroGlobs);
-const showcaseImages = sortedUrls(showcaseGlobs);
-const featuredImages = sortedUrls(featuredGlobs);
-const makerImages = sortedUrls(makersGlobs);
+export const heroImages = sortedUrls(heroGlobs);
+export const showcaseImages = sortedUrls(showcaseGlobs);
+export const featuredImages = sortedUrls(featuredGlobs);
+export const makerImages = sortedUrls(makersGlobs);
 
 const fallbackMedia: Record<string, string> = {
   "./assets/daytake-01.webp": "https://cdn.21st.dev/assets/mirror/12/1293c660f9089a369b8a3d3de70e28a24a8e7a5c5ee5afd1d664302799ebc792.webp",
