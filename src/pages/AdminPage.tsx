@@ -16,11 +16,16 @@ const tabs: { id: SectionTab; label: string }[] = [
 ];
 
 async function compressImage(file: File): Promise<Blob> {
-  if (file.size <= 350 * 1024) return file;
+  if (file.size <= 350 * 1024 && file.type.startsWith("image/")) return file;
   return new Promise((resolve) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
+    const timer = window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    }, 8000);
     img.onload = () => {
+      window.clearTimeout(timer);
       URL.revokeObjectURL(url);
       const maxDim = 1400;
       const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
@@ -35,11 +40,12 @@ async function compressImage(file: File): Promise<Blob> {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       canvas.toBlob(
         (blob) => resolve(blob || file),
-        "image/webp",
-        0.84
+        "image/jpeg",
+        0.82
       );
     };
     img.onerror = () => {
+      window.clearTimeout(timer);
       URL.revokeObjectURL(url);
       resolve(file);
     };
@@ -151,12 +157,16 @@ export function AdminPage() {
     setUploadingKey(key);
     try {
       const compressed = await compressImage(file);
-      const form = new FormData();
-      form.append("file", new File([compressed], file.name.replace(/\.\w+$/, ".webp"), { type: compressed.type || file.type }));
-      const res = await fetch("/api/upload", { method: "POST", body: form });
-      const data = (await res.json()) as { url?: string; error?: string };
+      const contentType = compressed.type && compressed.type.startsWith("image/") ? compressed.type : "image/jpeg";
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": contentType },
+        body: compressed,
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        throw new Error(data.error || "Upload failed");
+        throw new Error(data.error || `Upload failed (${res.status})`);
       }
       onUrl(data.url);
       showToast("ok", "Photo uploaded! Tap Save & Publish to make it live.");

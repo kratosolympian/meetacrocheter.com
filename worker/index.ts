@@ -157,21 +157,35 @@ export default {
       if (!(await isAuthenticated(request, env))) {
         return json({ error: "Unauthorized" }, 401);
       }
-      const form = await request.formData().catch(() => null);
-      const file = form?.get("file");
-      if (!(file instanceof File)) {
-        return json({ error: "Missing image file" }, 400);
+      const reqType = request.headers.get("Content-Type") || "";
+      let buffer: ArrayBuffer;
+      let contentType = "image/jpeg";
+
+      if (reqType.startsWith("image/")) {
+        contentType = reqType.split(";")[0].trim();
+        buffer = await request.arrayBuffer();
+      } else {
+        const form = await request.formData().catch(() => null);
+        const file = form?.get("file");
+        if (!file || typeof file === "string") {
+          return json({ error: "Missing image file" }, 400);
+        }
+        contentType = file.type || "image/jpeg";
+        buffer = await file.arrayBuffer();
       }
-      if (!file.type.startsWith("image/")) {
+
+      if (!contentType.startsWith("image/")) {
         return json({ error: "Only image files are allowed" }, 400);
       }
-      if (file.size > 10 * 1024 * 1024) {
+      if (buffer.byteLength === 0) {
+        return json({ error: "Empty image file" }, 400);
+      }
+      if (buffer.byteLength > 10 * 1024 * 1024) {
         return json({ error: "Image must be under 10 MB" }, 400);
       }
       const id = crypto.randomUUID();
-      const buffer = await file.arrayBuffer();
       await env.SITE_CONTENT.put(`media:${id}`, buffer, {
-        metadata: { contentType: file.type },
+        metadata: { contentType },
       });
       return json({ url: `/api/media/${id}` });
     }
