@@ -181,12 +181,13 @@ export function AdminPage() {
         throw new Error(`Photo is ${mb} MB (${file.type || "unknown"}). Please use a smaller JPG/PNG.`);
       }
       const contentType = compressed.type && compressed.type.startsWith("image/") ? compressed.type : "image/jpeg";
+      const dataBase64 = await blobToBase64(compressed);
       const doUpload = () =>
         fetch("/api/upload", {
           method: "POST",
           credentials: "same-origin",
-          headers: { "Content-Type": contentType },
-          body: compressed,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contentType, data: dataBase64 }),
         });
       let res: Response;
       try {
@@ -1006,6 +1007,16 @@ export function AdminPage() {
   );
 }
 
+async function blobToBase64(blob: Blob): Promise<string> {
+  const buf = await blob.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="mac-field">

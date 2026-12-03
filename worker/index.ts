@@ -161,7 +161,17 @@ export default {
       let buffer: ArrayBuffer;
       let contentType = "image/jpeg";
 
-      if (reqType.startsWith("image/")) {
+      if (reqType.startsWith("application/json")) {
+        const body = (await request.json().catch(() => null)) as { data?: string; contentType?: string } | null;
+        if (!body?.data) {
+          return json({ error: "Missing image data" }, 400);
+        }
+        contentType = (body.contentType || "image/jpeg").split(";")[0].trim();
+        const binary = atob(body.data);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        buffer = bytes.buffer;
+      } else if (reqType.startsWith("image/")) {
         contentType = reqType.split(";")[0].trim();
         buffer = await request.arrayBuffer();
       } else {
