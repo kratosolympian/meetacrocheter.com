@@ -7,8 +7,9 @@ interface KVNamespaceLike {
   put(
     key: string,
     value: string | ArrayBuffer | ArrayBufferView,
-    options?: { metadata?: Record<string, unknown> }
+    options?: { metadata?: Record<string, unknown>; expirationTtl?: number }
   ): Promise<void>;
+  delete(key: string): Promise<void>;
 }
 
 interface Env {
@@ -20,6 +21,8 @@ interface Env {
 const CONTENT_KEY = "content:v1";
 const COOKIE_NAME = "mac_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_TTL_SECONDS = 60 * 15; // 15 minutes
 
 function json(data: unknown, status = 200, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(data), {
@@ -108,6 +111,14 @@ export default {
       if (!env.ADMIN_PASSWORD) {
         return json({ error: "Admin password is not configured on the server." }, 503);
       }
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const rateKey = `ratelimit:login:${ip}`;
+      const attemptsRaw = await env.SITE_CONTENT.get(rateKey, "text");
+      const attempts = attemptsRaw ? Number(attemptsRaw) || 0 : 0;
+      if (attempts >= MAX_LOGIN_ATTEMPTS) {
+        return json({ error: "Too many failed attempts. Please wait 15 minutes and try again." }, 429);
+      }
+
       const body = (await request.json().catch(() => null)) as { password?: string } | null;
       const submitted = body?.password ?? "";
       // Constant-time comparison via HMAC digest equality
@@ -117,8 +128,21 @@ export default {
       let diff = a.length ^ b.length;
       for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
       if (diff !== 0) {
-        return json({ error: "Incorrect password." }, 401);
+        const nextAttempts = attempts + 1;
+        await env.SITE_CONTENT.put(rateKey, String(nextAttempts), { expirationTtl: LOCKOUT_TTL_SECONDS });
+        const remaining = MAX_LOGIN_ATTEMPTS - nextAttempts;
+        return json(
+          {
+            error:
+              remaining > 0
+                ? `Incorrect password. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.`
+                : "Too many failed attempts. Locked out for 15 minutes.",
+          },
+          remaining > 0 ? 401 : 429
+        );
       }
+
+      await env.SITE_CONTENT.delete(rateKey);
       const token = await createSessionToken(env.ADMIN_PASSWORD);
       const isHttps = url.protocol === "https:";
       const cookie = `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}${isHttps ? "; Secure" : ""}`;
