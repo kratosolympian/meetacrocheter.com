@@ -1,13 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "meetacrocheter-com",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-29",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "dist"
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
   },
+  "kv_namespaces": [
+    {
+      "binding": "SITE_CONTENT",
+      "id": "f6c3f9b0d7044efe82a99c7278bb7050"
+    }
+  ],
   "routes": [
     {
       "pattern": "meetacrocheter.com",

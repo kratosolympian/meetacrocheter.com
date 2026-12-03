@@ -14,6 +14,7 @@ import { useGSAP } from "@gsap/react";
 import { Moon, Sun, X } from "lucide-react";
 import "@fontsource-variable/manrope";
 import logoUrl from "../assets/meetacrocheter.svg";
+import { defaultSiteContent, type SiteContent, type SiteInitiative } from "../data/siteContent";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -97,35 +98,14 @@ function PreviewDialog({
 
 const pageStyles = ":root {\n  font-family: \"Manrope Variable\", system-ui, sans-serif;\n  font-synthesis: none;\n  color-scheme: light;\n  background: var(--page);\n  color: var(--ink);\n  -webkit-font-smoothing: antialiased;\n}\n\n:root[data-theme=\"dark\"] {\n  color-scheme: dark;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; }\nimg { display: block; max-inline-size: 100%; user-select: none; -webkit-user-drag: none; }\nbutton, input { font: inherit; }\nbutton { color: inherit; cursor: pointer; }\nbutton:disabled { cursor: default; }\na { color: inherit; text-decoration: none; }\n:where(a, button, input):focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 4px;\n}\n\n.preview-icon-button {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  inline-size: 44px;\n  block-size: 44px;\n  padding: 0;\n  border: 1px solid var(--line);\n  border-radius: 50%;\n  background: var(--page);\n}\n\n.preview-icon-button:hover:enabled { background: var(--surface); }\n.preview-icon-button:disabled { opacity: .4; }\n.preview-icon-button svg { inline-size: 18px; block-size: 18px; }\n\n.preview-dialog {\n  color: var(--ink);\n  background: var(--page);\n  border: 1px solid var(--line);\n  padding: 0;\n  margin: auto;\n  width: min(760px, calc(100% - 28px));\n  max-height: calc(100% - 28px);\n  overscroll-behavior: contain;\n}\n\n.preview-dialog::backdrop { background: rgb(12 12 12 / .72); }\n.preview-dialog-inner { position: relative; }\n.preview-close { position: absolute; z-index: 1; top: 12px; right: 12px; }\n\n.preview-skip {\n  position: fixed;\n  top: 8px;\n  left: 8px;\n  z-index: 30;\n  transform: translateY(-150%);\n  color: var(--ink);\n  background: var(--page);\n  padding: 12px 16px;\n}\n\n.preview-skip:focus { transform: none; }\n\n.preview-visually-hidden {\n  position: absolute;\n  inline-size: 1px;\n  block-size: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  white-space: nowrap;\n  clip-path: inset(50%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    scroll-behavior: auto !important;\n  }\n}\n:root {\n  scrollbar-gutter: stable;\n  --page: #fdfcfe;\n  --outer: #f3eff8;\n  --ink: #1e0509;\n  --muted: #564747;\n  --line: #e4dff0;\n  --surface: #f4f1fa;\n  --accent: #432464;\n  --accent-ink: #ffffff;\n  --focus: #554986;\n  --blue: #554986;\n  --about: #f6f3fb;\n  --feature-blue: #432464;\n  --feature-violet: #696ba3;\n  --feature-cyan: #82686d;\n}\n:root[data-theme=\"dark\"] {\n  --page: #181320;\n  --outer: #100c16;\n  --ink: #f7f4fb;\n  --muted: #c4c1d6;\n  --line: #322942;\n  --surface: #231c30;\n  --accent: #9c8ae6;\n  --accent-ink: #160e21;\n  --focus: #c4c1d6;\n  --blue: #c4c1d6;\n  --about: #20192b;\n}\nhtml { background: var(--outer); scroll-padding-top: 24px; }\nbody { background: var(--outer); overflow-x: clip; }\n::selection { background: #e3dcf5; color: #1e0509; }\n.daytake {\n  width: min(1360px, calc(100% - 56px));\n  margin: 28px auto;\n  background: var(--page);\n  border-radius: 18px;\n  overflow-x: clip;\n  box-shadow: 0 28px 90px rgb(49 37 98 / .08);\n  color: var(--ink);\n}\n.daytake-wrap { width: calc(100% - clamp(36px, 8vw, 128px)); max-width: 1180px; margin-inline: auto; }\n.daytake-window-bar {\n  height: 34px; border-bottom: 1px solid var(--line);\n  display: flex; align-items: center; justify-content: space-between;\n  padding-inline: 18px; font-size: 10px; color: var(--muted);\n}\n.daytake-window-bar > span:first-child { display: flex; gap: 6px; }\n.daytake-window-bar i { width: 7px; height: 7px; background: #ddd9e9; border-radius: 50%; }\n.daytake-window-bar i:first-child { background: #edafa5; }\n.daytake-window-bar svg { width: 11px; height: 11px; opacity: .5; }\n.daytake-header {\n  position: relative; z-index: 5; min-height: 82px;\n  display: flex; justify-content: space-between; align-items: center; gap: 24px;\n}\n.daytake-logo { display: inline-flex; gap: 8px; align-items: center; font-size: 1.4rem; font-weight: 850; letter-spacing: -.04em; }\n.daytake-logo svg { width: 29px; height: 29px; color: var(--accent); stroke-width: 2.3; }\n.daytake-logo img { height: 52px; width: auto; display: block; }\n.daytake-header nav { display: flex; align-items: center; gap: 32px; font-size: .78rem; font-weight: 700; }\n.daytake-header nav a { min-height: 44px; display: grid; align-items: center; }\n.daytake-header nav a:hover, .daytake-footer nav a:hover { color: var(--blue); }\n.daytake-header .preview-icon-button { width: 36px; height: 36px; min-height: 44px; min-width: 44px; border: 0; background: transparent; }\n.daytake-hero {\n  position: relative; isolation: isolate; display: flex; align-items: center;\n  min-height: clamp(500px, 43vw, 630px); overflow: clip; background: var(--page);\n}\n.daytake-hero-content { position: relative; z-index: 2; padding: 30px 0 100px; pointer-events: none; }\n.daytake-hero-content a { pointer-events: auto; }\n.daytake h1, .daytake h2 { margin: 0; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }\n.daytake h1 { font-size: clamp(3rem, 5.6vw, 5.25rem); line-height: 1.05; }\n.daytake h1 span, .daytake h2 span { color: var(--blue); }\n.daytake h2 { font-size: clamp(2rem, 3.1vw, 3.1rem); line-height: 1.14; }\n.daytake-hero p { max-width: 32ch; margin: 23px 0 29px; font-size: clamp(.96rem, 1.3vw, 1.13rem); line-height: 1.65; color: var(--muted); }\n.daytake-primary {\n  display: inline-flex; align-items: center; justify-content: center; gap: 15px;\n  min-height: 48px; padding: 12px 24px; border: 0; border-radius: 99px;\n  background: var(--accent); color: var(--accent-ink); font-size: .82rem; font-weight: 750;\n  transition: box-shadow .2s, translate .2s;\n}\n.daytake-primary:hover { box-shadow: 0 6px 18px rgb(216 79 56 / .2); translate: 0 -1px; }\n.daytake-primary svg { width: 15px; height: 15px; }\n.daytake-counter { display: flex; align-items: center; gap: 12px; margin-top: 34px; }\n.daytake-counter-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }\n.daytake-counter-icon svg { width: 17px; height: 17px; color: var(--muted); }\n.daytake-counter small { display: block; font-size: .66rem; color: var(--muted); margin-bottom: 3px; }\n.daytake-counter strong { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }\n.daytake-hero-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 20px; display: flex; align-items: center; justify-content: space-between; font-size: .68rem; color: var(--muted); }\n.daytake-hero-foot a { min-height: 38px; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 99px; background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: blur(8px); color: var(--ink); }\n.daytake-hero-foot > span { padding: 6px 12px; border-radius: 99px; background: color-mix(in srgb, var(--page) 78%, transparent); backdrop-filter: blur(8px); }\n.daytake-hero-foot svg { width: 12px; height: 12px; }\n.daytake-mosaic {\n  --mosaic-gap: clamp(10px, 1.35vw, 20px);\n  position: absolute; inset: 0 -9% 0 43%;\n  display: flex; align-items: center; perspective: 1000px; pointer-events: none;\n  mask-image: linear-gradient(90deg, transparent, #000 17%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 19%, #000 80%, transparent);\n  mask-composite: intersect;\n}\n.daytake-mosaic-grid {\n  flex: none; width: 110%; height: 860px; display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mosaic-gap);\n  transform-style: preserve-3d; transform: rotateX(18deg) rotateY(-24deg) rotateZ(-12deg) translateZ(-150px);\n  transform-origin: 50% 50%;\n}\n.daytake-mosaic-column { min-width: 0; overflow: visible; }\n.daytake-mosaic-track { will-change: transform; }\n.daytake-mosaic-set { display: grid; gap: var(--mosaic-gap); padding-bottom: var(--mosaic-gap); }\n.daytake-mosaic-tile { width: 100%; aspect-ratio: .87; height: auto; object-fit: cover; border-radius: 13px; background: var(--surface); }\n.daytake-mosaic::after { content: \"\"; position: absolute; inset: 0 auto 0 0; width: 16%; backdrop-filter: blur(8px); mask-image: linear-gradient(90deg, #000, transparent); }\n.daytake-features { padding-block: clamp(54px, 6.5vw, 94px); }\n.daytake-community-intro { max-width: 760px; margin-bottom: clamp(36px, 4.5vw, 56px); }\n.daytake-community-intro h2 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.14; }\n.daytake-community-intro p { margin: 18px 0 0; font-size: .95rem; line-height: 1.7; color: var(--muted); max-width: 62ch; }\n.daytake-community-intro .daytake-primary { margin-top: 24px; }\n.daytake-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }\n.daytake-feature { --feature: var(--feature-blue); }\n.daytake-feature:nth-child(2) { --feature: var(--feature-violet); }\n.daytake-feature:nth-child(3) { --feature: var(--feature-cyan); }\n.daytake-feature:nth-child(4) { --feature: #554986; }\n.daytake-feature-icon {\n  width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 23px;\n  background: var(--feature); color: #fff; box-shadow: 0 7px 18px color-mix(in srgb, var(--feature) 18%, transparent);\n}\n.daytake-feature-icon svg { width: 25px; height: 25px; stroke-width: 1.7; }\n.daytake .daytake-feature h2 { max-width: 18ch; font-size: 1.15rem; line-height: 1.3; letter-spacing: -.025em; }\n.daytake-feature p { max-width: 32ch; font-size: .82rem; line-height: 1.7; color: var(--muted); margin: 12px 0 0; }\n\n.daytake-library { position: relative; padding: 55px 0 28px; overflow: clip; background: var(--page); }\n.daytake-library-heading { text-align: center; margin-bottom: 28px; }\n.daytake-library-heading p { margin: 14px 0 0; font-size: .91rem; color: var(--muted); }\n.daytake-gallery { --gallery-gap: 18px; --gallery-card: clamp(190px, 20vw, 270px); padding: 20px 0; overflow: clip; }\n.daytake-gallery-tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; rotate: 2deg; margin-inline: -30px; }\n.daytake-gallery-lane { display: flex; overflow-x: auto; overflow-y: hidden; overflow-anchor: none; scrollbar-width: none; padding: 8px 0; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }\n.daytake-gallery-lane::-webkit-scrollbar { display: none; }\n.daytake-gallery-group { display: flex; flex: none; gap: var(--gallery-gap); padding-right: var(--gallery-gap); }\n.daytake-photo-arrival { flex: 0 0 var(--gallery-card); width: var(--gallery-card); }\n.daytake-photo {\n  width: 100%; aspect-ratio: 1.55; position: relative; padding: 0;\n  display: block; border: 0; border-radius: 13px; background: var(--surface); overflow: hidden;\n}\n.daytake-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: scale .45s; }\n.daytake-photo:hover > img { scale: 1.035; }\n.daytake-photo-badge { position: absolute; display: grid; place-items: center; border-radius: 50%; }\n.daytake-category-badge { top: 12px; left: 12px; width: 27px; height: 27px; color: #574674; background: #fffdf9; }\n.daytake-category-badge svg { width: 13px; height: 13px; }\n.daytake-play-badge { bottom: 12px; right: 12px; width: 35px; height: 35px; background: #ec7159; color: #fff; }\n.daytake-play-badge svg { width: 13px; height: 13px; margin-left: 2px; }\n.daytake-photo-caption { position: absolute; left: 14px; bottom: 13px; max-width: 70%; color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; text-shadow: 0 2px 5px rgb(0 0 0 / .7); }\n.daytake-photo:hover .daytake-photo-caption, .daytake-photo:focus-visible .daytake-photo-caption { opacity: 1; }\n.daytake-gallery-footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .68rem; margin-top: 12px; }\n.daytake-motion-toggle { display: inline-flex; align-items: center; gap: 7px; min-width: 64px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: .68rem; }\n.daytake-motion-toggle:hover { color: var(--blue); }\n.daytake-motion-toggle svg { width: 13px; height: 13px; }\n\n.daytake-editorial {\n  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);\n  align-items: center; column-gap: clamp(32px, 5.5vw, 85px);\n  padding-block: 85px; margin-block: 35px; position: relative;\n}\n.daytake-editorial::before {\n  content: \"\"; position: absolute; z-index: 0; top: 80px; bottom: 90px; left: 20%; right: -5%;\n  background: linear-gradient(90deg, transparent, var(--about) 45%, var(--about));\n  border-radius: 16px; pointer-events: none;\n}\n.daytake-editorial-figure { margin: 0; min-width: 0; z-index: 1; }\n.daytake-editorial-stage { position: relative; isolation: isolate; aspect-ratio: 1 / 1.1; }\n.daytake-editorial-media { position: absolute; inset: 0 auto auto 7%; width: 76%; height: 97%; transform-origin: center bottom; }\n.daytake-editorial-photo { display: block; padding: 0; border: 0; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #ddd5cc; }\n.daytake-editorial-photo img { width: 100%; height: 100%; object-fit: cover; }\n.daytake-editorial-photo[data-full-frame=\"true\"] img { object-fit: contain; }\n.daytake-editorial-open { position: absolute; right: -18px; top: 14px; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgb(131 42 19 / .14); }\n.daytake-editorial-open svg { width: 21px; height: 21px; margin-left: 3px; }\n.daytake-editorial-toolbar { position: absolute; top: 24%; left: 0; width: 43px; display: grid; padding: 5px 0; background: rgb(255 255 255 / .74); backdrop-filter: blur(14px); border-radius: 99px; box-shadow: 0 7px 20px rgb(31 24 68 / .1); }\n.daytake-editorial-toolbar button, .daytake-editorial-toolbar a { display: grid; place-items: center; width: 43px; height: 39px; padding: 0; border: 0; background: transparent; color: #777184; }\n.daytake-editorial-toolbar svg { width: 16px; height: 16px; }\n.daytake-editorial-toolbar [aria-pressed=\"true\"], .daytake-editorial-toolbar :is(a,button):hover { color: #3658cc; }\n.daytake-audio { position: absolute; z-index: 3; left: 0; bottom: 9%; width: 48%; padding: 10px 12px; border-radius: 11px; background: #fff; color: #3b5e4e; box-shadow: 0 9px 24px rgb(25 35 47 / .14); }\n.daytake-waveform { display: flex; align-items: center; justify-content: space-between; gap: 2px; height: 30px; }\n.daytake-waveform i { display: block; flex: 1; max-width: 3px; border-radius: 2px; background: #63bc9a; }\n.daytake-waveform i:nth-child(n+19) { background: #bcd6c9; }\n.daytake-audio-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; font-size: .52rem; font-weight: 700; }\n.daytake-audio-meta > span:first-child { display: flex; gap: 5px; align-items: center; }\n.daytake-audio-progress { position: absolute; left: 0; bottom: 0; width: 62%; height: 3px; background: #62b699; border-radius: 0 0 0 11px; }\n.daytake-editorial-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }\n.daytake-editorial-line path { fill: none; stroke: var(--blue); stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; }\n.daytake-editorial-card { position: absolute; z-index: 2; width: 29%; left: 69%; text-align: left; padding: 6px; border: 0; border-radius: 10px; background: var(--page); box-shadow: 0 8px 24px rgb(35 27 60 / .13); }\n.daytake-editorial-question { top: 51%; }\n.daytake-editorial-result { top: 82%; left: 53%; width: 27%; }\n.daytake-editorial-card img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; border-radius: 6px; }\n.daytake-editorial-card strong { display: block; padding: 5px 2px 2px; font-size: clamp(.57rem, .85vw, .73rem); line-height: 1.2; }\n.daytake-editorial-card small { display: block; color: var(--muted); font-size: clamp(.43rem, .6vw, .52rem); padding: 1px 2px 3px; }\n.daytake-mini-image { position: relative; display: block; }\n.daytake-mini-image i { position: absolute; display: grid; place-items: center; width: 23px; height: 23px; right: -10px; top: 2px; border-radius: 50%; color: #fff; background: #ec7159; }\n.daytake-mini-image svg { width: 9px; height: 9px; margin-left: 1px; }\n.daytake-editorial-figure figcaption { margin: 12px 7% 0; font-size: .62rem; color: var(--muted); }\n.daytake-editorial-content { position: relative; z-index: 1; }\n.daytake-editorial-content h2 { font-size: clamp(2rem, 3.55vw, 3.5rem); line-height: 1.13; }\n.daytake-editorial-content > p { max-width: 36ch; margin: 22px 0 28px; font-size: .9rem; line-height: 1.7; color: var(--muted); }\n.daytake-editorial-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }\n.daytake-watch { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; font-size: .76rem; font-weight: 600; min-height: 48px; }\n.daytake-watch > span { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; }\n.daytake-watch svg { width: 11px; height: 11px; margin-left: 2px; color: var(--blue); }\n.daytake-watch:hover { color: var(--blue); }\n.daytake-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; border-top: 1px solid var(--line); margin-top: 35px; padding-top: 22px; }\n.daytake-trust-item { display: flex; align-items: center; gap: 8px; font-size: .58rem; line-height: 1.55; color: var(--muted); }\n.daytake-trust-item svg { width: 18px; height: 18px; flex: none; color: var(--blue); }\n.daytake-trust-item:nth-child(2) svg { color: var(--accent); }\n.daytake-trust-item:nth-child(3) svg { color: #8b69a4; }\n\n.daytake-people { padding: 40px 0 78px; text-align: center; overflow: clip; }\n.daytake-people h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }\n.daytake-people > .daytake-wrap > p { font-size: .91rem; color: var(--muted); margin: 18px 0 0; }\n.daytake-portrait-field { width: min(1120px, 100%); position: relative; isolation: isolate; margin: 20px auto 6px; height: 390px; }\n.daytake-portrait-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }\n.daytake-portrait-trace { fill: none; stroke: color-mix(in srgb, var(--blue) 30%, var(--page)); stroke-width: 1.5; }\n.daytake-portrait-line-phone { display: none; }\n.daytake-creators { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }\n.daytake-creator-arrival { padding-top: 40px; }\n.daytake-creator-arrival:nth-child(2) { padding-top: 140px; }\n.daytake-creator-arrival:nth-child(3) { padding-top: 20px; }\n.daytake-creator-arrival:nth-child(4) { padding-top: 120px; }\n.daytake-creator { display: inline-grid; justify-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); border-radius: 24px; }\n.daytake-creator-plate {\n  position: relative; display: block; width: clamp(148px, 15vw, 188px); aspect-ratio: 1;\n  margin-bottom: 20px;\n}\n.daytake-creator-backplate { position: absolute; inset: 0; border-radius: 28%; transform: rotate(var(--tilt)); background: #e6def8; }\n.daytake-creator-backplate.lavender { background: repeating-linear-gradient(35deg, #e7dff7 0 9px, #dcd2f0 9px 11px); }\n.daytake-creator-backplate.pink { background: #f4d9e0; }\n.daytake-creator-backplate.cream { background: #f1e6d1; }\n.daytake-creator-backplate.yellow { background: repeating-linear-gradient(-35deg, #f4ecbf 0 9px, #eae0a9 9px 11px); }\n.daytake-creator-body { position: absolute; inset: 9% 10%; border-radius: 17px; background: #fffefa; box-shadow: 0 8px 18px #3628380c; }\n.daytake-creator-avatar { position: absolute; width: 38%; aspect-ratio: 1; left: 31%; top: 17%; border-radius: 50%; overflow: hidden; transform-origin: 50% 50%; }\n.daytake-creator-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }\n.daytake-creator-caption { position: absolute; inset: 59% 11% auto; display: grid; justify-items: center; gap: 8px; color: #252336; }\n.daytake-creator-caption strong { font-size: clamp(.6rem, .86vw, .75rem); line-height: 1.3; letter-spacing: -.015em; }\n.daytake-creator-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; font-size: .55rem; font-weight: 650; border-radius: 99px; color: #534d68; background: #eeebf4; }\n.daytake-creator-badge svg { width: 10px; height: 10px; }\n.daytake-creator-specialty { font-size: .65rem; color: var(--muted); }\n.daytake-creator:hover .daytake-creator-caption strong { color: #314ec7; }\n.daytake-particle-arrival { position: absolute; pointer-events: none; }\n.daytake-particle { display: block; width: 10px; height: 10px; border-radius: 50%; background: #6682e8; }\n.particle-0 { left: 3%; top: 56%; }\n.particle-1 { left: 29%; top: 9%; }\n.particle-1 .daytake-particle { width: 15px; height: 15px; background: #f38d79; }\n.particle-2 { left: 62%; top: 78%; }\n.particle-2 .daytake-particle { width: 6px; height: 6px; background: #272b50; }\n.particle-3 { left: 91%; top: 8%; }\n.particle-3 .daytake-particle { width: 9px; height: 9px; background: #f38d79; }\n.daytake-text-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--blue); font-size: .78rem; font-weight: 750; }\n.daytake-text-link svg { width: 15px; height: 15px; }\n.daytake-text-link:hover { text-decoration: underline; text-underline-offset: .3em; }\n.daytake-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--line); padding: 30px 0 22px; }\n.daytake-footer p { font-size: .7rem; color: var(--muted); margin: 8px 0; }\n.daytake-footer nav { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: .73rem; }\n.daytake-footer nav a { min-height: 44px; display: grid; align-items: center; }\n.daytake-demo-note { flex-basis: 100%; font-size: .6rem; line-height: 1.7; color: var(--muted); }\n.daytake .preview-dialog { width: min(760px, calc(100% - 28px)); border-radius: 16px; }\n.daytake-dialog-photo { width: 100%; height: min(65vh, 570px); object-fit: contain; background: var(--surface); }\n.daytake-dialog-info { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px; }\n.daytake-dialog-info h2 { font-size: 1.35rem; }\n.daytake-dialog-info p { margin: 9px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }\n.daytake-studio-film { width: 100%; max-height: 70vh; display: block; background: #141524; }\n.daytake-header-actions { display: flex; align-items: center; gap: 12px; }\n.daytake-header-cta { min-height: 40px; padding: 9px 18px; font-size: .74rem; }\n.daytake-initiatives { padding-block: clamp(48px, 6vw, 84px); border-top: 1px solid var(--line); }\n.daytake-initiatives-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(28px, 4vw, 44px); }\n.daytake-initiatives-head p { margin: 14px 0 0; max-width: 54ch; font-size: .92rem; line-height: 1.68; color: var(--muted); }\n.daytake-eyebrow { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }\n.daytake-initiative-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 28px); }\n.daytake-initiative-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }\n.daytake-initiative-card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgb(67 36 100 / .08); }\n.daytake-initiative-visual { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--about); }\n.daytake-initiative-visual img { width: 100%; height: 100%; object-fit: cover; }\n.daytake-initiative-map { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--about)); color: var(--accent); }\n.daytake-initiative-map svg { width: 100%; height: 100%; }\n.daytake-initiative-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }\n.daytake-initiative-tagline { font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }\n.daytake-initiative-body h3 { margin: 0; font-size: 1.18rem; font-weight: 800; letter-spacing: -.02em; }\n.daytake-initiative-body p { margin: 10px 0 18px; font-size: .82rem; line-height: 1.65; color: var(--muted); flex: 1; }\n.daytake-initiative-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--accent); font-size: .78rem; font-weight: 750; align-self: flex-start; }\n.daytake-initiative-link:hover { text-decoration: underline; text-underline-offset: .28em; }\n.daytake-initiative-link svg { width: 14px; height: 14px; }\n.daytake-final-cta { margin-block: 24px 56px; padding: clamp(36px, 5vw, 64px); border-radius: 22px; background: var(--about); border: 1px solid var(--line); text-align: center; }\n.daytake-final-cta h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); max-width: 22ch; margin-inline: auto; }\n.daytake-final-cta p { max-width: 52ch; margin: 16px auto 26px; font-size: .94rem; line-height: 1.68; color: var(--muted); }\n.daytake-initiative-modal { padding: 28px; }\n.daytake-initiative-modal .daytake-initiative-tagline { display: block; margin-bottom: 8px; }\n.daytake-initiative-modal h2 { font-size: 1.55rem; margin: 0 0 14px; }\n.daytake-initiative-modal p { margin: 0 0 14px; font-size: .88rem; line-height: 1.7; color: var(--muted); }\n.daytake-initiative-modal h3 { margin: 18px 0 8px; font-size: .92rem; font-weight: 800; }\n:root[data-theme=\"dark\"] .daytake-hero-cta { background: var(--accent) !important; }\n:root[data-theme=\"dark\"] .daytake-logo img { background: #fffcf7; padding: 3px 8px; border-radius: 8px; }\n:root[data-theme=\"dark\"] .daytake-editorial-toolbar { background: rgb(27 27 43 / .8); }\n:root[data-theme=\"dark\"] .daytake-editorial-toolbar :is(button,a) { color: #e0d7f5; }\n\n@media (max-width: 1000px) {\n  .daytake { width: calc(100% - 32px); margin-block: 16px; }\n  .daytake-wrap { width: calc(100% - 64px); }\n  .daytake-header { min-height: 75px; }\n  .daytake-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }\n  .daytake-initiative-grid { grid-template-columns: 1fr; }\n  .daytake-hero { min-height: 510px; }\n  .daytake-hero h1 { font-size: 3.5rem; }\n  .daytake-hero-content { padding-bottom: 82px; }\n  .daytake-mosaic { inset: 0 -18% 0 43%; }\n  .daytake-mosaic-grid { height: 680px; }\n  .daytake-editorial { column-gap: 32px; }\n  .daytake-editorial-content h2 { font-size: 2.25rem; }\n  .daytake-editorial-actions { gap: 12px; }\n  .daytake-primary { padding-inline: 20px; }\n  .daytake-trust { gap: 8px; }\n  .daytake-trust-item { flex-direction: column; align-items: start; }\n}\n@media (max-width: 759px) {\n  .daytake { width: calc(100% - 16px); margin: 8px auto; border-radius: 13px; }\n  .daytake-wrap { width: calc(100% - 36px); }\n  .daytake-window-bar { height: 27px; padding-inline: 12px; font-size: 9px; }\n  .daytake-header { min-height: 66px; gap: 8px; }\n  .daytake-logo { font-size: 1rem; gap: 5px; white-space: nowrap; }\n  .daytake-logo img { height: 40px; }\n  .daytake-logo svg { width: 20px; height: 20px; flex: none; }\n  .daytake-header nav { gap: 10px; font-size: .65rem; }\n  .daytake-header nav a:nth-child(n+3) { display: none; }\n  .daytake-header-cta { display: none; }\n  .daytake-header > .preview-icon-button { min-width: 44px; width: 44px; }\n  .daytake-header > .preview-icon-button svg { width: 15px; height: 15px; }\n  .daytake-hero { display: grid; align-items: start; grid-template-rows: auto 300px; min-height: 0; padding-bottom: 44px; }\n  .daytake-hero-content { grid-row: 1; padding: 34px 0 0; }\n  .daytake-hero h1 { font-size: clamp(2.6rem, 10.2vw, 4.2rem); line-height: 1.05; }\n  .daytake-hero p { font-size: .87rem; margin: 19px 0 24px; max-width: 33ch; }\n  .daytake-primary { min-height: 46px; font-size: .76rem; }\n  .daytake-counter { margin-top: 23px; gap: 10px; }\n  .daytake-counter-icon { width: 34px; height: 34px; }\n  .daytake-counter small { font-size: .58rem; }\n  .daytake-counter strong { font-size: 1rem; }\n  .daytake-mosaic { grid-row: 2; position: relative; inset: auto; height: 350px; margin: -8px -14% 0 -8%; }\n  .daytake-mosaic-grid { height: 650px; width: 100%; }\n  .daytake-mosaic-tile { aspect-ratio: .94; border-radius: 10px; }\n  .daytake-mosaic { --mosaic-gap: 10px; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 22%, #000 74%, transparent); }\n  .daytake-hero-foot { font-size: .58rem; bottom: 0; }\n  .daytake-features { padding-block: 40px 45px; }\n  .daytake-feature-grid { grid-template-columns: 1fr; gap: 30px; }\n  .daytake-feature { display: grid; grid-template-columns: 47px 1fr; gap: 5px 16px; }\n  .daytake-feature-icon { width: 47px; height: 47px; grid-row: span 2; margin: 0; }\n  .daytake-feature-icon svg { width: 21px; height: 21px; }\n  .daytake .daytake-feature h2 { font-size: 1.02rem; max-width: none; }\n  .daytake-feature p { font-size: .76rem; margin: 3px 0 0; }\n  .daytake-library { padding-top: 35px; padding-bottom: 20px; }\n  .daytake-library-heading { margin-bottom: 22px; }\n  .daytake-library-heading h2 { font-size: clamp(1.9rem, 7.8vw, 2.6rem); }\n  .daytake-library-heading p { font-size: .76rem; margin-top: 12px; }\n  .daytake-gallery { --gallery-gap: 12px; --gallery-card: clamp(166px, 48vw, 245px); padding: 17px 0; }\n  .daytake-gallery-tilt { gap: 5px; }\n  .daytake-photo { border-radius: 11px; }\n  .daytake-category-badge { width: 23px; height: 23px; top: 8px; left: 8px; }\n  .daytake-category-badge svg { width: 11px; height: 11px; }\n  .daytake-play-badge { width: 29px; height: 29px; bottom: 8px; right: 8px; }\n  .daytake-play-badge svg { width: 11px; height: 11px; }\n  .daytake-gallery-footer { margin-top: 5px; font-size: .6rem; }\n  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 45px 0; margin-block: 10px; }\n  .daytake-editorial::before { inset: 20% -8px 14px; background: linear-gradient(180deg, transparent, var(--about) 62%); }\n  .daytake-editorial-figure { max-width: 440px; width: 100%; justify-self: center; }\n  .daytake-editorial-stage { aspect-ratio: 1 / 1.06; }\n  .daytake-editorial-media { width: 76%; }\n  .daytake-editorial-photo { border-radius: 22px; }\n  .daytake-editorial-open { width: 47px; height: 47px; right: -15px; }\n  .daytake-editorial-open svg { width: 18px; height: 18px; }\n  .daytake-editorial-toolbar { top: 25%; width: 44px; }\n  .daytake-editorial-toolbar :is(button,a) { width: 44px; height: 44px; }\n  .daytake-editorial-toolbar svg { width: 14px; height: 14px; }\n  .daytake-audio { padding: 8px 10px; width: 47%; }\n  .daytake-waveform { height: 24px; }\n  .daytake-waveform i { max-height: 24px; max-width: 2px; }\n  .daytake-audio-meta { font-size: .48rem; }\n  .daytake-editorial-card { padding: 5px; }\n  .daytake-editorial-card strong { font-size: .58rem; }\n  .daytake-editorial-card small { font-size: .44rem; }\n  .daytake-editorial-content { padding: 0 8px; }\n  .daytake-editorial-content h2 { font-size: 2.2rem; }\n  .daytake-editorial-content > p { font-size: .83rem; margin: 18px 0 22px; }\n  .daytake-editorial-actions { gap: 22px; }\n  .daytake-trust { margin-top: 26px; padding-top: 20px; }\n  .daytake-trust-item { flex-direction: row; align-items: center; font-size: .54rem; gap: 7px; }\n  .daytake-trust-item svg { width: 16px; height: 16px; }\n  .daytake-people { padding: 50px 0 40px; }\n  .daytake-people h2 { font-size: 2.2rem; }\n  .daytake-people > .daytake-wrap > p { font-size: .8rem; margin-top: 14px; }\n  .daytake-portrait-field { width: min(420px, 100%); height: 530px; margin-top: 20px; }\n  .daytake-portrait-line-wide { display: none; }\n  .daytake-portrait-line-phone { display: block; }\n  .daytake-creators { grid-template-columns: repeat(2, 1fr); grid-template-rows: 240px 240px; }\n  .daytake-creator-arrival { padding-top: 24px; }\n  .daytake-creator-arrival:nth-child(2) { padding-top: 80px; }\n  .daytake-creator-arrival:nth-child(3) { padding-top: 12px; }\n  .daytake-creator-arrival:nth-child(4) { padding-top: 66px; }\n  .daytake-creator-plate { width: clamp(130px, 35vw, 155px); margin-bottom: 17px; }\n  .daytake-creator-caption { gap: 6px; }\n  .daytake-creator-caption strong { font-size: .61rem; }\n  .daytake-creator-badge { padding: 2px 6px; font-size: .5rem; }\n  .daytake-creator-specialty { font-size: .58rem; }\n  .particle-1 { top: 4%; left: 52%; }\n  .particle-2 { top: 44%; left: 10%; }\n  .particle-3 { top: 51%; left: 87%; }\n  .daytake-footer { padding-block: 25px 18px; gap: 12px; }\n  .daytake-footer nav { gap: 6px 18px; font-size: .72rem; }\n  .daytake-footer nav a { min-height: 36px; }\n  .daytake-demo-note { font-size: .55rem; }\n  .daytake-dialog-info { padding: 17px; }\n  .daytake-dialog-info h2 { font-size: 1.15rem; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .daytake-mosaic-grid { transform: rotate(-8deg); }\n  .daytake-mosaic-track { will-change: auto; }\n  .daytake-gallery-copy { display: none; }\n  .daytake-motion-toggle { display: none; }\n  .daytake-primary, .daytake-photo > img { transition: none; }\n}\n";
 
-type Category = "People" | "Objects" | "Places";
-
-const photoNotes: { title: string; category: Category; description: string; size?: [number, number] }[] = [
-  { title: "Community Hangout", category: "People", description: "Crocheters connecting and sharing their handmade pieces at the Meet a Crocheter hangout" },
-  { title: "Hangout Moments", category: "People", description: "Smiles, yarn, and good company with fellow Nigerian crocheters" },
-  { title: "Handmade Showcase", category: "People", description: "Members showing off their original crochet outfits and accessories" },
-  { title: "Stitch & Connect", category: "People", description: "Bringing Africa's crochet community together in person" },
-  { title: "Burgundy crochet gown", category: "People", description: "Handmade wine-red crochet dress with sheer ruffled organza sleeves" },
-  { title: "Crocheters Together", category: "People", description: "A vibrant gathering of makers from the Meet a Crocheter Facebook community" },
-  { title: "Craft & Style", category: "People", description: "Celebrating creativity and handmade fashion at the community hangout" },
-  { title: "Community Spotlight", category: "People", description: "Fellow crocheters posing together in their handmade designs" },
-  { title: "Makers in Motion", category: "People", description: "Sharing techniques, inspiration, and friendship at the meetup" },
-  { title: "Crochet Pride", category: "People", description: "Members modeling their custom crochet looks at the hangout" },
-  { title: "Hangout Vibes", category: "People", description: "Warm moments from the Meet a Crocheter community gathering" },
-  { title: "Stitched with Love", category: "People", description: "Showcasing the talent and passion of 150,000+ crocheters" },
-  { title: "Meet a Crocheter Hangout", category: "People", description: "Our community coming together to celebrate crochet around the world", size: [800, 1000] },
-];
-
-/** Full editorial landing page. Supply hosted photographs and a studio film URL. */
-export function DaytakeLandingPage({ images, film }: { images: Readonly< Record< string, string>>; film: string }) {
-  const photos = photoNotes.map((photo, index) => ({
+/** Full editorial landing page. Supply live SiteContent and a studio film URL. */
+export function DaytakeLandingPage({ content = defaultSiteContent, film }: { content?: SiteContent; film: string }) {
+  const photos = content.photos.map((photo, index) => ({
     ...photo,
-    id: index + 1,
-    width: photo.size?.[0] ?? 358,
-    height: photo.size?.[1] ?? 358,
-    src: images["./assets/daytake-" + String(index + 1).padStart(2, "0") + ".webp"],
+    width: index === 12 ? 800 : 358,
+    height: index === 12 ? 1000 : 358,
   }));
-  
-  
+
   type Photo = typeof photos[number];
   const editorial = photos[12];
   const galleryRows = [
@@ -138,53 +118,18 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
     [photos[2], photos[6], photos[9], photos[11]],
   ];
   const categoryIcons = { People: Users, Objects: Shapes, Places: MapPin };
-  const features = [
-    { title: "Community Connections", description: "A place where crocheters share what they are making, ask questions, exchange ideas and celebrate their finished work.", icon: Users },
-    { title: "Community Hangouts & Meetups", description: "Bringing crocheters together beyond the screen through hangouts, stitch-alongs and creative gatherings where people can meet, chat and enjoy crochet together.", icon: MapPin },
-    { title: "Business & Creative Opportunities", description: "Helping crocheters, businesses and others in the crochet world connect, share what they do and find new ways to grow.", icon: Briefcase },
-    { title: "Learning & Sharing", description: "Creating more ways for crocheters to learn from one another, share their knowledge, discover new ideas and improve their skills.", icon: BookOpen },
-  ];
-  const initiatives = [
-    {
-      id: "open-day",
-      title: "World Crochet Open Day",
-      tagline: "ONE WORLD. ONE DAY. CROCHET.",
-      summary: "A global celebration bringing crocheters and crochet communities together to share their love for the craft.",
-      about: "World Crochet Open Day is our flagship annual celebration uniting crocheters, local circles, designers, and yarn lovers on one shared day of creativity.",
-      doing: "We coordinate community-led stitch-alongs, open studio gatherings, beginner-friendly workshops, and global photo showcases so makers everywhere can celebrate together.",
-      participate: "Join our community to host or attend a local gathering, share your Open Day piece online, or collaborate with fellow crocheters in your city.",
-      photo: photos[0],
-      isMap: false,
-    },
-    {
-      id: "crochet-map",
-      title: "World Crochet Map",
-      tagline: "DISCOVERING CROCHET AROUND THE WORLD.",
-      summary: "A growing map that helps us discover where crocheters are, find local communities and connect with people across different countries.",
-      about: "The World Crochet Map puts individual makers, local yarn spaces, and crochet circles on one shared global map so no crocheter has to craft in isolation.",
-      doing: "We are mapping crocheters and communities across borders—helping members locate nearby makers, meetups, and regional craft hubs.",
-      participate: "Add your presence to the growing global network, discover crocheters near you, and help connect your local crochet scene to the wider world.",
-      photo: photos[12],
-      isMap: true,
-    },
-    {
-      id: "country-pioneer",
-      title: "Country Pioneer Programme",
-      tagline: "GROWING THE COMMUNITY, ONE COUNTRY AT A TIME.",
-      summary: "A programme that brings people together to help introduce, build and grow Meet a Crocheter communities in their own countries.",
-      about: "The Country Pioneer Programme empowers dedicated crocheters and community builders to nurture local Meet a Crocheter chapters in their own countries.",
-      doing: "Pioneers help welcome new members, organize regional hangouts, spotlight local talent, and bridge local crochet culture with our global community.",
-      participate: "Reach out to us at hello@meetacrocheter.com or connect inside the community if you are passionate about growing crochet connections in your country.",
-      photo: photos[4],
-      isMap: false,
-    },
-  ];
-  type Initiative = typeof initiatives[number];
+  const activityIcons = [Users, MapPin, Briefcase, BookOpen];
+  const features = content.community.activities.map((activity, idx) => ({
+    ...activity,
+    icon: activityIcons[idx % activityIcons.length],
+  }));
+  const initiatives = content.initiatives.items;
+  type Initiative = SiteInitiative;
   const creators = [
-    { photo: photos[0], name: "Amaka O.", specialty: "Lagos • Wearables & mesh", color: "lavender", tilt: -8 },
-    { photo: photos[4], name: "Zainab B.", specialty: "Abuja • Amigurumi & gifts", color: "pink", tilt: 6 },
-    { photo: photos[7], name: "Chidi & Ada", specialty: "Port Harcourt • Yarn & hooks", color: "cream", tilt: -5 },
-    { photo: photos[9], name: "Kwame A.", specialty: "Accra • Tapestry crochet", color: "yellow", tilt: 8 },
+    { photo: photos[0], color: "lavender", tilt: -8 },
+    { photo: photos[4], color: "pink", tilt: 6 },
+    { photo: photos[7], color: "cream", tilt: -5 },
+    { photo: photos[9], color: "yellow", tilt: 8 },
   ];
   const waves = [
     { layout: "wide", box: "0 0 1120 390", path: "M -20 190 C 60 190 66 134 140 134 S 300 234 420 234 S 582 114 700 114 S 864 214 980 214 S 1080 170 1140 170" },
@@ -211,16 +156,17 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
     }, context => {
       const { reduce, wide, tall } = context.conditions!;
       const select = gsap.utils.selector(root);
+      const targetCount = content.memberCount || 150000;
       if (reduce) {
-        if (counter.current) counter.current.textContent = "150,000";
+        if (counter.current) counter.current.textContent = targetCount.toLocaleString("en-US");
         return;
       }
-      const counterValue = { value: 148400 };
+      const counterValue = { value: Math.max(0, targetCount - 1600) };
       const intro = gsap.timeline({ defaults: { ease: "power2.out" } });
       intro.fromTo(select(".daytake-hero-cta"), { opacity: .45 },
         { opacity: 1, duration: 1.15 }, 0)
         .to(counterValue, {
-          value: 150000, duration: 2.6, ease: "power2.out",
+          value: targetCount, duration: 2.6, ease: "power2.out",
           onUpdate: () => {
             if (counter.current) counter.current.textContent = Math.round(counterValue.value).toLocaleString("en-US");
           },
@@ -465,6 +411,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
     </div>;
   }
 
+  const formattedCount = (content.memberCount || 150000).toLocaleString("en-US");
   return (
     <div className="daytake" ref={root} id="top" data-motion-paused={motionPaused || !!selected || !!selectedInitiative || showFilm}>
       <style>{pageStyles}</style>
@@ -479,7 +426,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
           <a href="#about-mac">About Us</a>
         </nav>
         <div className="daytake-header-actions">
-          <a href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer" className="daytake-primary daytake-header-cta">Join Our Community</a>
+          <a href={content.communityUrl} target="_blank" rel="noopener noreferrer" className="daytake-primary daytake-header-cta">{content.hero.ctaLabel}</a>
           <ThemeToggle {...theme} />
         </div>
       </header>
@@ -496,24 +443,24 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
             </div>
           </div>
           <div className="daytake-wrap daytake-hero-content">
-            <h1 id="daytake-title">A world connected<br /><span>through crochet.</span></h1>
-            <p>Meet a Crocheter is a growing global community bringing crocheters, businesses and people who love the craft together to connect, share ideas, learn and find new opportunities.</p>
-            <a href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer" className="daytake-primary daytake-hero-cta">Join Our Community <ArrowRight aria-hidden="true" /></a>
+            <h1 id="daytake-title">{content.hero.titleLine1}<br /><span>{content.hero.titleAccent}</span></h1>
+            <p>{content.hero.description}</p>
+            <a href={content.communityUrl} target="_blank" rel="noopener noreferrer" className="daytake-primary daytake-hero-cta">{content.hero.ctaLabel} <ArrowRight aria-hidden="true" /></a>
             <div className="daytake-counter">
               <span className="daytake-counter-icon"><Users aria-hidden="true" /></span>
-              <span><small>Members in our Facebook community &amp; growing</small><strong aria-label="150,000+"><span ref={counter} aria-hidden="true">150,000</span>+</strong></span>
+              <span><small>{content.hero.counterLabel}</small><strong aria-label={`${formattedCount}+`}><span ref={counter} aria-hidden="true">{formattedCount}</span>+</strong></span>
             </div>
           </div>
-          <div className="daytake-hero-foot daytake-wrap"><span>Connected across borders.</span><a href="#community">Explore the community <ArrowDown aria-hidden="true" /></a></div>
+          <div className="daytake-hero-foot daytake-wrap"><span>{content.hero.footNote}</span><a href="#community">{content.hero.exploreLabel} <ArrowDown aria-hidden="true" /></a></div>
         </section>
 
         <section className="daytake-features daytake-wrap" id="community" aria-labelledby="community-intro-title">
           <div className="daytake-community-intro">
-            <span className="daytake-eyebrow">Community</span>
-            <h2 id="community-intro-title">A global community,<br /><span>connected by crochet.</span></h2>
-            <p>Meet a Crocheter brings people who love crochet together. Through our online groups, community activities and shared projects, we give people more ways to meet, learn from one another and stay connected.</p>
-            <p>With over 150,000+ members in our Facebook community and growing connections in different countries, we are bringing crocheters closer and helping them feel part of a wider community.</p>
-            <a href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer" className="daytake-primary">Explore the Community <ArrowRight aria-hidden="true" /></a>
+            <span className="daytake-eyebrow">{content.community.eyebrow}</span>
+            <h2 id="community-intro-title">{content.community.titleLine1}<br /><span>{content.community.titleAccent}</span></h2>
+            <p>{content.community.paragraph1}</p>
+            <p>{content.community.paragraph2}</p>
+            <a href={content.communityUrl} target="_blank" rel="noopener noreferrer" className="daytake-primary">{content.community.ctaLabel} <ArrowRight aria-hidden="true" /></a>
           </div>
           <div className="daytake-feature-grid">{features.map(({ title, description, icon: Icon }) =>
             <article className="daytake-feature" key={title}>
@@ -525,12 +472,12 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
         <section className="daytake-initiatives daytake-wrap" id="initiatives" aria-labelledby="initiatives-title">
           <div className="daytake-initiatives-head">
             <div>
-              <span className="daytake-eyebrow">Our Initiatives</span>
-              <h2 id="initiatives-title">Bringing the crochet<br /><span>world closer.</span></h2>
-              <p>We are building projects that give crocheters more ways to connect, discover one another and be part of something bigger.</p>
+              <span className="daytake-eyebrow">{content.initiatives.eyebrow}</span>
+              <h2 id="initiatives-title">{content.initiatives.titleLine1}<br /><span>{content.initiatives.titleAccent}</span></h2>
+              <p>{content.initiatives.description}</p>
             </div>
             <button type="button" className="daytake-primary" onClick={() => setSelectedInitiative(initiatives[0])}>
-              Explore Our Initiatives <ArrowRight aria-hidden="true" />
+              {content.initiatives.ctaLabel} <ArrowRight aria-hidden="true" />
             </button>
           </div>
           <div className="daytake-initiative-grid">
@@ -551,7 +498,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
                       </svg>
                     </div>
                   ) : (
-                    <img src={item.photo.src} alt={item.title} width={item.photo.width} height={item.photo.height} loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
+                    <img src={item.imageUrl} alt={item.title} width="640" height="400" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
                   )}
                 </div>
                 <div className="daytake-initiative-body">
@@ -569,8 +516,8 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
 
         <section className="daytake-library" id="library" ref={library} aria-labelledby="library-title">
           <div className="daytake-library-heading daytake-wrap">
-            <h2 id="library-title">Every stitch<br /><span>tells a story.</span></h2>
-            <p>Every crocheter has something to share. From finished projects to everyday crochet moments, discover the people and stories behind the work.</p>
+            <h2 id="library-title">{content.showcase.titleLine1}<br /><span>{content.showcase.titleAccent}</span></h2>
+            <p>{content.showcase.description}</p>
           </div>
           <div className="daytake-gallery" ref={gallery}>
             <div className="daytake-gallery-tilt">
@@ -584,7 +531,7 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
               </div>)}
             </div>
           </div>
-          <div className="daytake-gallery-footer daytake-wrap"><span>Every stitch tells a story.</span>{motionControl}</div>
+          <div className="daytake-gallery-footer daytake-wrap"><span>{content.showcase.footerNote}</span>{motionControl}</div>
         </section>
 
         <section className="daytake-editorial daytake-wrap" id="about-mac" aria-labelledby="daytake-editorial-title">
@@ -599,31 +546,31 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
               <button className="daytake-editorial-card daytake-editorial-result" type="button"
                 aria-label="Preview Community Milestone" onClick={() => setSelected(photos[4])}>
                 <img src={photos[4].src} alt="" width="358" height="358" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} />
-                <strong>150,000+ makers strong.</strong>
+                <strong>{content.about.milestoneLabel}</strong>
               </button>
             </div>
-            <figcaption>Meet a Crocheter. Community, projects, and opportunities.</figcaption>
+            <figcaption>{content.about.caption}</figcaption>
           </figure>
           <div className="daytake-editorial-content">
-            <span className="daytake-eyebrow">Meet a Crocheter</span>
-            <h2 id="daytake-editorial-title">Creating more opportunities<br />around <span>crochet.</span></h2>
-            <p>We believe there is room for crochet to grow in many different ways. Through business, products, tools and other opportunities, we want to support the people and businesses that are part of the crochet world.</p>
-            <p><strong>Connected across borders.</strong> We are bringing crocheters and crochet communities closer across different countries—making it easier for people to connect, wherever they are.</p>
+            <span className="daytake-eyebrow">{content.about.eyebrow}</span>
+            <h2 id="daytake-editorial-title">{content.about.titleLine1}<br /><span>{content.about.titleAccent}</span></h2>
+            <p>{content.about.paragraph1}</p>
+            <p><strong>{content.about.paragraph2Lead}</strong> {content.about.paragraph2Body}</p>
             <div className="daytake-editorial-actions">
-              <a className="daytake-primary" href="#initiatives">Explore Initiatives <ArrowRight aria-hidden="true" /></a>
+              <a className="daytake-primary" href="#initiatives">{content.about.ctaLabel} <ArrowRight aria-hidden="true" /></a>
             </div>
             <div className="daytake-trust">
-              <div className="daytake-trust-item"><Users aria-hidden="true" /><span>150,000+<br />Facebook members</span></div>
-              <div className="daytake-trust-item"><Globe aria-hidden="true" /><span>Connected<br />across borders</span></div>
-              <div className="daytake-trust-item"><BadgeCheck aria-hidden="true" /><span>Growing global<br />opportunities</span></div>
+              <div className="daytake-trust-item"><Users aria-hidden="true" /><span style={{ whiteSpace: "pre-line" }}>{content.about.trust1}</span></div>
+              <div className="daytake-trust-item"><Globe aria-hidden="true" /><span style={{ whiteSpace: "pre-line" }}>{content.about.trust2}</span></div>
+              <div className="daytake-trust-item"><BadgeCheck aria-hidden="true" /><span style={{ whiteSpace: "pre-line" }}>{content.about.trust3}</span></div>
             </div>
           </div>
         </section>
 
         <section className="daytake-people" id="portraits" aria-labelledby="daytake-people-title">
           <div className="daytake-wrap">
-            <h2 id="daytake-people-title">The people who make<br />our <span>community.</span></h2>
-            <p>Crocheters and creative communities sharing their work and stories around the world.</p>
+            <h2 id="daytake-people-title">{content.people.titleLine1}<br /><span>{content.people.titleAccent}</span></h2>
+            <p>{content.people.description}</p>
           </div>
           <div className="daytake-portrait-field">
             {waves.map(({ layout, box, path }) => <svg key={layout}
@@ -647,22 +594,22 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
         </section>
 
         <section className="daytake-final-cta daytake-wrap" aria-labelledby="final-cta-title">
-          <h2 id="final-cta-title">Be part of a world connected <span>through crochet.</span></h2>
-          <p>Whether you crochet, run a crochet business, teach, design or simply enjoy the craft, you are welcome in the Meet a Crocheter community.</p>
-          <a className="daytake-primary" href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer">Join Meet a Crocheter <ArrowRight aria-hidden="true" /></a>
+          <h2 id="final-cta-title">{content.finalCta.titleLine1} <span>{content.finalCta.titleAccent}</span></h2>
+          <p>{content.finalCta.description}</p>
+          <a className="daytake-primary" href={content.communityUrl} target="_blank" rel="noopener noreferrer">{content.finalCta.ctaLabel} <ArrowRight aria-hidden="true" /></a>
         </section>
       </main>
       <footer className="daytake-footer daytake-wrap">
-        <div><a className="daytake-logo" href="#top" aria-label="Meet a Crocheter home"><img src={logoUrl} alt="Meet a Crocheter" /></a><p>Empowering Crocheters.</p></div>
+        <div><a className="daytake-logo" href="#top" aria-label="Meet a Crocheter home"><img src={logoUrl} alt="Meet a Crocheter" /></a><p>{content.footer.tagline}</p></div>
         <nav aria-label="Footer navigation">
           <a href="#community">Community</a>
           <a href="#library">Showcase</a>
           <a href="#initiatives">Initiatives</a>
           <a href="#about-mac">About Us</a>
-          <a href="mailto:hello@meetacrocheter.com?subject=Meet%20a%20Crocheter%20Partnership">Partnerships</a>
-          <a href="mailto:hello@meetacrocheter.com">Contact</a>
+          <a href={`mailto:${content.contactEmail}?subject=Meet%20a%20Crocheter%20Partnership`}>Partnerships</a>
+          <a href={`mailto:${content.contactEmail}`}>Contact</a>
         </nav>
-        <small className="daytake-demo-note">meetacrocheter.com • hello@meetacrocheter.com • Built by <a href="https://kratos.ng" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>KratosNG</a></small>
+        <small className="daytake-demo-note">meetacrocheter.com • {content.contactEmail} • Built by <a href={content.footer.creditUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>{content.footer.creditName}</a></small>
       </footer>
       {selected && <PreviewDialog label={selected.title} onClose={() => setSelected(null)}>
         <img className="daytake-dialog-photo" src={selected.src} alt={selected.description} width={selected.width} height={selected.height} draggable={false} onContextMenu={(e) => e.preventDefault()} />
@@ -677,12 +624,12 @@ export function DaytakeLandingPage({ images, film }: { images: Readonly< Record<
           <p>{selectedInitiative.doing}</p>
           <h3>How to take part</h3>
           <p>{selectedInitiative.participate}</p>
-          <a className="daytake-primary" href="https://www.facebook.com/groups/meetacrocheter" target="_blank" rel="noopener noreferrer">Join Our Community <ArrowRight aria-hidden="true" /></a>
+          <a className="daytake-primary" href={content.communityUrl} target="_blank" rel="noopener noreferrer">{content.hero.ctaLabel} <ArrowRight aria-hidden="true" /></a>
         </div>
       </PreviewDialog>}
       {showFilm && <PreviewDialog label="Meet a Crocheter community film" onClose={() => setShowFilm(false)}>
         <video className="daytake-studio-film" src={film} poster={editorial.src} controls autoPlay muted playsInline />
-        <div className="daytake-dialog-info"><div><h2>Meet a Crocheter.</h2><p>A short community reel from our 150,000+ makers around the world.</p></div></div>
+        <div className="daytake-dialog-info"><div><h2>Meet a Crocheter.</h2><p>A short community reel from our {formattedCount}+ makers around the world.</p></div></div>
       </PreviewDialog>}
     </div>
   );
